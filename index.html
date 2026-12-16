@@ -215,11 +215,11 @@ table.mx{width:100%;border-collapse:separate;border-spacing:6px;font-size:14px}
 .nbwrap .nb-nav{display:block}
 
 .nbwrap .nb-chip.c-sum{--cc:#2f6fb5}.nbwrap .nb-chip.c-share{--cc:#c4706b}.nbwrap .nb-chip.c-doodle{--cc:#4f9a68}
-.nbwrap .btn-s[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.nbwrap .btn-s[aria-pressed="true"]{background:var(--text);color:var(--surface)}
 .nbwrap .segs{display:flex;gap:6px;flex-wrap:wrap}
-.nbwrap .seg[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.nbwrap .seg[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:var(--paper)}
 .nbwrap .nb-ck input{width:18px;height:18px;accent-color:var(--rose)}
-.nbwrap .btn-s{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:2px 10px;cursor:pointer;font-size:.85rem;white-space:nowrap}
+.nbwrap .btn-s{border:1.5px solid var(--text);background:transparent;color:var(--text);border-radius:999px;padding:2px 10px;cursor:pointer;font-size:.85rem;white-space:nowrap}
 .nbwrap .nb-stk{display:grid;gap:8px;width:100%}
 .nbwrap .nb-tray{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:thin}
 .nbwrap .nb-ti{flex:none;width:76px;border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:4px;cursor:pointer;display:grid;gap:2px;justify-items:center;color:var(--fg)}
@@ -259,9 +259,9 @@ table.mx{width:100%;border-collapse:separate;border-spacing:6px;font-size:14px}
 .nbwrap .nb-pen{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .nbwrap .nb-colors{display:flex;gap:6px}
 .nbwrap .nb-c{width:28px;height:28px;border-radius:50%;border:3px solid var(--paper);box-shadow:0 0 0 1.5px var(--line);cursor:pointer}
-.nbwrap .nb-c.on{box-shadow:0 0 0 3px var(--ink)}
+.nbwrap .nb-c.on{box-shadow:0 0 0 3px var(--text)}
 .nbwrap .nb-stage{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:8px;align-items:center;max-width:860px;width:100%;justify-self:center}
-.nbwrap .nb-nav{height:64px;border:0;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:1.8rem;color:var(--ink);cursor:pointer}
+.nbwrap .nb-nav{height:64px;border:0;border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:1.8rem;color:var(--text);cursor:pointer}
 .nbwrap .nb-nav:disabled{opacity:.3;cursor:default}
 .nbwrap .nb-page{position:relative;width:100%;background:#fff;border-radius:6px;box-shadow:0 2px 0 rgba(60,40,10,.06),0 14px 30px -14px rgba(60,40,10,.4);overflow:hidden;color-scheme:light}
 .nbwrap .nb-bg{display:block;width:100%;height:auto;user-select:none;pointer-events:none}
@@ -395,26 +395,59 @@ table.t th{font-family:var(--f-num);letter-spacing:.06em;text-transform:uppercas
 .sbt{width:26px;height:26px;display:block}
 .vw .sbt{width:20px;height:20px}.vw .ssy b{font-size:13px}.vw .sorblk.has .sorgo{display:none}
 
-.ovfab{position:fixed;right:14px;bottom:72px;z-index:45;background:var(--gold,#e0b341);color:#1d2b20;font-weight:800;border:0;border-radius:999px;padding:10px 16px;min-height:44px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;font-size:14px}
+.ovfab{position:fixed;right:14px;bottom:72px;z-index:45;background:var(--gold2);color:#1d2b20;font-weight:800;border:0;border-radius:999px;padding:10px 16px;min-height:44px;box-shadow:0 6px 18px rgba(0,0,0,.28);cursor:pointer;font-size:14px}
 .ovfab:hover{filter:brightness(1.05)}.ovfab[hidden]{display:none}
 .crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--dim);margin:4px 0 10px}
-.crumb button{background:none;border:1px solid var(--line,#d8d2c0);border-radius:999px;padding:4px 10px;min-height:32px;color:inherit;font-weight:700;cursor:pointer}
-.crumb b{color:var(--ink)}
-.ovprog .ovbar{height:12px;border-radius:999px;background:var(--line,#e5e0d0);overflow:hidden;margin:10px 0}
-.ovbar i{display:block;height:100%;background:linear-gradient(90deg,#2f7d4f,#e0b341);border-radius:999px}
+.crumb button{background:none;border:1px solid var(--border);border-radius:999px;padding:4px 10px;min-height:32px;color:inherit;font-weight:700;cursor:pointer}
+.crumb b{color:var(--text)}
+.ovprog .ovbar{height:12px;border-radius:999px;background:var(--border);overflow:hidden;margin:10px 0}
+.ovbar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--gold2));border-radius:999px}
 .ovgrp{margin:22px 0}.ovgrp h3{font-size:20px;margin-bottom:2px}
 .ovgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:10px}
-.ovcard{background:var(--card,#fff);border:1px solid var(--line,#e5e0d0);border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-.ovcard.done{border-color:#7cb48f;background:color-mix(in srgb,var(--card,#fff) 88%,#7cb48f)}
+.ovcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.ovcard.done{border-color:var(--ok);background:color-mix(in srgb,var(--surface) 88%,var(--ok))}
 .ovmain{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:2px;cursor:pointer;color:inherit;font:inherit}
 .ovmain span:last-child{display:flex;flex-direction:column}.ovmain b{font-size:16px}.ovmain small{color:var(--dim);font-size:13px}
 .ovic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--field,#1d3b2a);color:var(--chalk,#f3f1e7);display:grid;place-items:center;font-size:20px}
 .ovic b{font-family:var(--f-num,inherit);font-size:20px}
 .ovsubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.ovsub{border:1px solid var(--line,#d8d2c0);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;min-height:32px;font-size:13px;cursor:pointer}
-.ovsub:hover,.crumb button:hover{border-color:var(--gold2,#b88a17)}
+.ovsub{border:1px solid var(--border);background:transparent;color:inherit;border-radius:999px;padding:4px 10px;min-height:32px;font-size:13px;cursor:pointer}
+.ovsub:hover,.crumb button:hover{border-color:var(--gold)}
 .ovgoal{margin-top:8px}
 @media print{.ovfab,.crumb{display:none}}
+
+.txmeta{margin-top:10px}.txrep{display:inline-block;border:1px solid var(--border);border-radius:999px;padding:1px 9px;margin:3px 4px 0 0;font-size:12px}
+.txbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg,#f4f1e8);padding:10px 0;margin:6px 0}
+.txbar .seg{display:flex;gap:4px;flex-wrap:wrap}.txck{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.txq{flex:1;min-width:180px;border:1px solid var(--border);border-radius:999px;padding:8px 14px;font:inherit;background:var(--surface);color:var(--text)}
+.txlist{list-style:none;padding:0;margin:8px 0 18px;display:flex;flex-direction:column;gap:10px}
+.txp{background:var(--surface);border:1px solid var(--border);border-left:5px solid #9aa59c;border-radius:14px;padding:12px 14px;scroll-margin-top:120px}
+.txp.reid{border-left-color:#ffb81c}.txp.host{border-left-color:#9aa59c;opacity:.92}.txp.rep{border-left-color:#4f86c6}
+.txp.host .txen,.txp.host .txzh{font-size:15px}
+.txh{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.txn{font-family:var(--f-num,inherit);font-weight:800;font-size:12px;background:var(--field,#1d3b2a);color:var(--chalk,#f3f1e7);border-radius:6px;padding:1px 7px}
+.txs{font-size:14px}.txp.reid .txs{color:var(--gold)}.txp.rep .txs{color:#2f68a8}
+.txt{border:0;cursor:pointer}
+.txtag{border:1px solid var(--border);background:transparent;color:inherit;border-radius:999px;padding:2px 9px;font-size:12px;cursor:pointer;min-height:28px}
+.txtag:hover,.txref:hover{border-color:var(--gold);color:var(--gold)}
+.txen{font-size:17px;line-height:1.75}.txzh{color:var(--text);opacity:.82;line-height:1.8;margin-top:4px}
+.txref{border:0;background:none;color:var(--gold);font-weight:800;cursor:pointer;padding:0 2px;font:inherit;font-weight:800}
+@keyframes flash{0%{box-shadow:0 0 0 4px rgba(255,184,28,.8)}100%{box-shadow:0 0 0 0 rgba(255,184,28,0)}}
+.flash{animation:flash 1.8s ease-out}
+.oneline{background:linear-gradient(135deg,var(--field,#1d3b2a),#2c4a37);color:var(--chalk,#f3f1e7)}.oneline .kick{color:var(--gold2)}
+.toc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.toc b{margin-right:4px}
+.sect{font-size:21px;margin:26px 0 10px;scroll-margin-top:120px}
+.culgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.cul h4{font-size:18px;margin:2px 0 8px}.cul p{line-height:1.8}.cul .quote{font-style:italic;font-size:17px}
+.phr{display:grid;gap:6px;margin-top:8px}.phr>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border-bottom:1px dashed var(--border);padding:4px 0}.phr span{color:var(--dim);font-size:14px;flex:1}
+.rulegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px;align-items:start}
+.rule summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.rule summary::-webkit-details-marker{display:none}
+.rule summary span:last-child{display:flex;flex-direction:column}.rule summary small{color:var(--dim)}
+.rule summary::after{content:"＋";margin-left:auto;font-weight:800;color:var(--dim)}.rule[open] summary::after{content:"－"}
+.rn{flex:none;width:32px;height:32px;border-radius:9px;background:var(--gold2);color:#1d2b20;display:grid;place-items:center;font-weight:800}
+.rule .rb{margin-top:10px;line-height:1.8}.rule{scroll-margin-top:120px}
+.two{border:2px solid var(--gold2)}
+@media print{.txbar,.vwrap,.txh .txtag,.txp .btns,.sorblk{display:none!important}.txp{break-inside:avoid;border-left-width:3px}}
 </style>
 </head>
 <body>
@@ -457,7 +490,7 @@ const UNITS=[
 ];
 const SUBS={
  prologue:[["slides","投影片"],["comic","漫畫：阿翔的一個月"]],
- u9:[["video","影片與摘要"],["golden","金句"],["chunks","語塊"],["para","換句話說"],["swap","換個字說"],["decode","原音解密"],["quiz","測驗"]],
+ u9:[["video","影片與摘要"],["tx","完整逐字稿"],["culture","文化與規則"],["golden","金句"],["chunks","語塊"],["para","換句話說"],["swap","換個字說"],["decode","原音解密"],["quiz","測驗"]],
  u10:[["video","影片與摘要"],["golden","金句"],["chunks","語塊"],["para","換句話說"],["swap","換個字說"],["quiz","測驗"]],
  u11:[["read","逐段精讀"],["segment","切分節奏"],["shadow","跟讀錄音"]],
  u12:[["stones","三塊基石"],["wisdom","球場智慧"],["magic","魔術鐵證"],["master","大師共同點"]]
@@ -924,6 +957,70 @@ EXTRA_QUIZ.push(
  {id:"x-q20",src:"rules",q:"射門（Field Goal）和棄踢（Punt）最大的差別？",options:["射門得 3 分；棄踢不能得分，是用來換場地位置","兩者都得 3 分","棄踢得 1 分","射門會交出球權但不得分"],answer:0,explain:"射門直接拿分；棄踢是主動交出球權，換對手從不利位置開始進攻。"}
 );
 
+/* ===== Andy Reid 記者會：完整逐字稿＋文化與規則 ===== */
+const REID_TX=[{"n": 1, "t": "00:00", "sp": "Andy Reid", "en": "All right, can you hear me?", "zh": "好，你們聽得到我嗎？", "tag": []}, {"n": 2, "t": "00:02", "sp": "記者", "en": "We got you, coach.", "zh": "聽得到，教練。", "tag": []}, {"n": 3, "t": "00:03", "sp": "Andy Reid", "en": "All right. Um, basically what I felt uh last night or yesterday afternoon after the game, um, the you know, the penalties and um, and then, you know, a couple of turnovers, but again, I mentioned that I can help [clears throat] with that too. I I've got to make sure I do a better job with putting our guys in better positions to uh make plays and um it's my primary responsibility. So, I'm uh keep working on that and then at the same time, let's get better um you know, doing what we do as a football team. We're right there. We just, we've got to get over this, this hump here, and, um, get, uh, get ourselves on the winning side of things. But it's coming down to, [clears throat] really, the three out of the four games that we've, we've lost have come right down to the end of it, and we've got to take care of business there, and we'll be in good position. So, um and and uh there's some good things we can learn from. So, with that, time's yours.", "zh": "好。基本上，我昨晚——或者說昨天下午比賽結束後——的感受是，就是那些犯規罰碼，還有幾次失誤球權；但我也說過，這方面我也能幫上忙。我必須確保自己做得更好，把球員放在更好的位置去完成進攻，這是我的主要責任。所以我會繼續努力，同時我們作為一支球隊，也要把自己該做的事做得更好。我們就差那麼一點，只需要跨過這個坎，站到贏球的那一邊。事實上，我們輸掉的四場裡有三場都打到最後一刻，我們必須在那種時刻把事情處理好，那樣我們就會處於有利位置。還是有一些好的東西可以從中學習。就這樣，時間交給你們。", "tag": ["penalties", "turnovers", "resp"]}, {"n": 4, "t": "01:16", "sp": "主持人", "en": "Let's go ahead and start with Sam. Go ahead, Sam.", "zh": "我們先從 Sam 開始。Sam，請說。", "tag": []}, {"n": 5, "t": "01:21", "sp": "Sam（記者）", "en": "Hey, Andy. Um first of all, I wanted to ask you how how Patrick's responded uh so far with his hamstring.", "zh": "嘿，Andy。首先想問，Patrick 的腿後肌目前恢復得如何？", "tag": ["hamstring"]}, {"n": 6, "t": "01:29", "sp": "Andy Reid", "en": "Yeah, he's doing good there. I think so. He was able to keep playing and uh continue on with that series. I'm, you know, he actually ran the ball after, I think, when it happened. Um so", "zh": "嗯，他那方面情況不錯，我想是這樣。他能夠繼續比賽、打完那一波進攻。事實上，我想事情發生之後他還自己持球跑過。所以……", "tag": ["hamstring", "drive"]}, {"n": 7, "t": "01:42", "sp": "Sam（記者）", "en": "And then um the end of the first half, there were seven seconds left. What's the determination between trying to go for one more play versus sending the field goal unit out there at that time?", "zh": "另外，上半場結束前還剩七秒。當時決定再打一檔、還是派射門組上場，考量是什麼？", "tag": ["fg"]}, {"n": 8, "t": "01:51", "sp": "Andy Reid", "en": "Yeah, listen, I I thought it was uh important that we have that we got points and um right there, knock it out, get it done. We were getting the ball the second half and uh we continue on from there.", "zh": "嗯，我認為重要的是我們要拿到分數，就在那裡把分數拿下來、把事情完成。下半場開球後球權還會回到我們這邊，我們再從那裡繼續。", "tag": ["fg"]}, {"n": 9, "t": "02:08", "sp": "主持人", "en": "Let's go next to Pete. Go ahead, Pete.", "zh": "接下來請 Pete。Pete，請說。", "tag": []}, {"n": 10, "t": "02:11", "sp": "Pete（記者）", "en": "Said I'll have a a quick follow up. Uh coach, it it seems like in your losses the passing efficiency has suffered. Is there something that you could pinpoint, be it receivers timing, Pat's progressions, or is it just more, you know, an overall um play execution issue?", "zh": "我快速追問一下。教練，看起來你們輸球時傳球效率都受影響。有沒有什麼能明確指出的原因——是接球員的時機、Pat 的傳球順序判讀，還是整體執行層面的問題？", "tag": []}, {"n": 11, "t": "02:30", "sp": "Andy Reid", "en": "Yeah, um listen, this game was a little different in that area, I think. Um uh we've got to we've got to start faster in the first half. That That's what we've got to do, and that's my responsibility to get that done. Um, the second half, we've been able to do [clears throat] good. And then, you know, obviously last night or yesterday afternoon, it was [clears throat] the the turnover at the end. But we we, you know, we had three series where we marched right down the field and scored two touchdowns and had a chance to potentially score another one. So we just got to make sure we take care of business there. So really all three series that we had the ball in the second half, um you know, we were productive moving the football. And we just got to we got to make sure that we we punch it in.", "zh": "嗯，這場比賽在這方面有點不一樣，我想。我們上半場必須開局更快，這是我們必須做到的，也是我的責任。下半場我們一直打得不錯。然後，顯然昨晚——昨天下午——最後是那次失誤球權。但我們有三波進攻一路推進全場，攻下兩次達陣，還有機會再攻下一次。所以我們必須確保在那裡把事情處理好。事實上，下半場我們持球的三波進攻，推進都很有效率。我們只需要確保把球打進達陣區。", "tag": ["drive", "td", "turnovers", "resp"]}, {"n": 12, "t": "03:20", "sp": "Pete（記者）", "en": "And just And then with the offensive line, you guys decided to reshape it yesterday. How did you evaluate that and fair to say that this will be the five guys moving forward, at least for the time being?", "zh": "另外進攻線方面，你們昨天決定重組。你怎麼評價？可以說這五個人就是接下來、至少暫時的主力陣容嗎？", "tag": ["oline"]}, {"n": 13, "t": "03:31", "sp": "Andy Reid", "en": "Yeah, I'm not going to say I'm not going to make any promises on that. I I but um there were some good things. I thought um you know, there was some good play. Our guards I thought did a pretty good job in there and um you know, the tackles are they were coming off dealing with the injuries and working through a little bit of rust there, but [clears throat] they they uh we'll see. We'll just see where it goes.", "zh": "嗯，我不會這麼說，也不會對此做任何保證。不過還是有一些好的地方，我覺得有些表現不錯。我們的護鋒（guards）我覺得打得相當好；截鋒（tackles）則是剛從傷勢中回來，還在找回狀態、去除一點生疏感。但我們再看看，就看接下來發展如何。", "tag": ["oline", "nopromise"]}, {"n": 14, "t": "04:02", "sp": "主持人", "en": "Let's Let's next to Jesse.", "zh": "接下來請 Jesse。", "tag": []}, {"n": 15, "t": "04:06", "sp": "Jesse（記者）", "en": "Hey Andy, I'll have a couple. Um first off, that first and goal play from the two with the speed option, can you just discuss what you were going for on that particular play and what you hoped to succeed there?", "zh": "嘿，Andy，我有幾個問題。首先，2 碼線一檔達陣機會的那個 speed option（速度選項跑陣），你能談談那一檔你想打什麼、希望達成什麼嗎？", "tag": ["option"]}, {"n": 16, "t": "04:17", "sp": "Andy Reid", "en": "Well, we were going for a score. I mean, hopefully. So, we we just need to get that the edge so we we didn't [clears throat] they they showed us a little different front and um if I had to do it over again, I would have probably done a different play. So, that that one is my uh that's my responsibility there.", "zh": "嗯，我們想得分，我是說，希望如此。我們只需要攻到邊路，但我們沒做到；他們擺出了稍微不同的防守前線。如果重來一次，我大概會選不同的戰術。所以那一檔是我的責任。", "tag": ["option", "resp"]}, {"n": 17, "t": "04:36", "sp": "Jesse（記者）", "en": "And then, um early on the sideline showed that you and Travis had an animated conversation. I just wondered your uh what your end of that was, what you uh kind of what you experienced when you went through that.", "zh": "另外，比賽早期場邊畫面顯示你和 Travis 有一段很激動的對話。我想知道你那邊的情況，你當時經歷了什麼？", "tag": ["calm"]}, {"n": 18, "t": "04:50", "sp": "Andy Reid", "en": "Well, I I don't remember an animated uh um [clears throat] conversation, but uh you know, Trav and I do a lot of talking on the sideline, so.", "zh": "嗯，我不記得有什麼激動的對話，不過 Trav 和我在場邊本來就常講話，所以……", "tag": ["calm"]}, {"n": 19, "t": "05:05", "sp": "主持人", "en": "Let's go ahead and go next to Soren. Go ahead, Soren.", "zh": "接下來請 Soren。Soren，請說。", "tag": []}, {"n": 20, "t": "05:11", "sp": "Soren（記者）", "en": "Uh, coach, this is kind of a follow up to Jesse. I mean, I think the one he was talking about, it it appears like, you know, Travis is just fired up and he's saying let's with some explicatives in there, let let's just run the ball down their throat. Like he that that's my unprofessional lip reading of it. Uh was that the conversation? Do you remember that conversation at all?", "zh": "教練，這算是追問 Jesse 的問題。我想他說的那段，看起來 Travis 情緒很高漲，帶著一些粗話說「我們就直接跑陣衝垮他們」。這是我不專業的讀唇。你們的對話是這樣嗎？你還記得那段對話嗎？", "tag": ["calm"]}, {"n": 21, "t": "05:32", "sp": "Andy Reid", "en": "Um, yeah, no, I remember him wanting to run the ball. Yeah.", "zh": "嗯，我記得他想跑陣。是的。", "tag": ["calm"]}, {"n": 22, "t": "05:35", "sp": "Soren（記者）", "en": "Okay. Do you remember what your reaction was?", "zh": "好。你記得你當時的反應嗎？", "tag": []}, {"n": 23, "t": "05:40", "sp": "Andy Reid", "en": "Uh, whatever, yeah, just I don't get into all that, so. I I I listen to it and move on.", "zh": "呃，隨便啦，我不去糾結那些。我聽完就繼續往前。", "tag": ["calm"]}, {"n": 24, "t": "05:52", "sp": "Soren（記者）", "en": "The the numbers say that you've kind of drifted away here of late from the the under center runs. I'm just curious, you I know you said in Seattle you got down and and that was one of the reasons why you were more in shotgun is, you you what what were the dynamics of this game that you felt like called for more more shotgun and and less under center plays?", "zh": "數據顯示你們最近逐漸減少了 under center（四分衛在中鋒正後方接球）的跑陣。我很好奇，我知道你說過在西雅圖那場是因為落後，所以更多用 shotgun（霰彈槍陣型）；這場比賽有什麼因素，讓你覺得需要更多 shotgun、更少 under center？", "tag": ["gun"]}, {"n": 25, "t": "06:11", "sp": "Andy Reid", "en": "Yeah, we you know, we had quite a few in uh to start the well, some to start the game and then the second half we, you know, we started with underneath um calls, but uh I the bottom line is you want to drive the ball down the field and score. That's what you want to do. So, um I wasn't counting the under, I was counting the ones that we thought were the best in whatever situation we were in. Um that that's what that's what I was looking at.", "zh": "嗯，比賽開局我們打了不少——開局有一些，下半場我們也以 underneath 的戰術開場。但底線是：你想推進全場並得分，這才是你要做的。所以我沒有在數 under center 有幾次，我數的是在當下情境下，我們認為最好的選擇。我看的是這個。", "tag": ["gun"]}, {"n": 26, "t": "06:43", "sp": "Soren（記者）", "en": "How much does the change in the offensive line affect your decision on how you, you know, line up the formation?", "zh": "進攻線的變動，對你決定陣型站位有多大影響？", "tag": []}, {"n": 27, "t": "06:50", "sp": "Andy Reid", "en": "No, we're there's nothing there with that, yeah.", "zh": "沒有，那方面沒有影響。", "tag": []}, {"n": 28, "t": "06:55", "sp": "Soren（記者）", "en": "Okay. And then uh last one for me, said uh Emmit Johnson, uh another game where he didn't get a lot of touches. I you know, Kenneth had some moments, but I didn't know if there was uh some thinking that maybe just a different style or or is his style, you know, not not different enough to really make a difference there?", "zh": "好，我最後一個問題。Emmit Johnson，又一場他沒拿到多少觸球機會。Kenneth 有一些亮眼時刻，但我想知道，是不是有不同的風格考量，還是他的風格差異不夠大、無法真正帶來不同？", "tag": ["snaps"]}, {"n": 29, "t": "07:14", "sp": "Andy Reid", "en": "Yeah, listen, you you win the game, that's probably not a not a question. I mean, it's uh I'm I'm expecting good things from both of them when they have opportunities and um obviously that, you know, we give KT uh more more snaps than than Emmit. Uh and that's that's where we're going to be at and he's got to, you know, we got to make sure we we do better as we go, but and keep keep growing there.", "zh": "嗯，如果贏了比賽，這大概就不是個問題了。我期待他們兩人在有機會時都能有好表現；顯然我們給 KT 的上場檔數比 Emmit 多，我們目前就是這樣安排。他必須——我們必須確保隨著賽季推進做得更好，並在那方面持續成長。", "tag": ["snaps", "nopromise"]}, {"n": 30, "t": "07:47", "sp": "主持人", "en": "Let's go next to Matt Foster. Go ahead, Matt. [clears throat]", "zh": "接下來請 Matt Foster。Matt，請說。", "tag": []}, {"n": 31, "t": "07:51", "sp": "Matt Foster（記者）", "en": "Andy, I knew I know going into this kind of three-game road stretch was going to be a challenge. What do you what would you say is the biggest thing you've learned about this team following those three straight road games against quality teams?", "zh": "Andy，我知道這段三場客場之旅會是挑戰。在連續三場對上強隊的客場之後，你覺得你對這支球隊學到的最大一件事是什麼？", "tag": ["bg"]}, {"n": 32, "t": "08:03", "sp": "Andy Reid", "en": "Yeah, I know, Matt, that's a good question. You you you see where the the players can see, especially of these young guys can see that you're just you're one play makes a difference here or there, win or lose. Uh you're bringing you're playing your tail off right down to the end. Now we just got to get over the the hump. So if you if we learn from a few of the uh hiccups that we've had, then you can you [clears throat] can get that taken care of. And thank goodness we're still in the place we're in right now. Haven't been able to learn from these things going into uh the last stretch here. So, excuse [clears throat] me, the last stretch of the season here. So um we're still within striking distance.", "zh": "嗯，Matt，這是個好問題。你會看到球員——尤其是這些年輕球員——能體會到，勝負往往就差那麼一檔。你拼盡全力打到最後。現在我們只需要跨過這個坎。如果我們能從經歷過的幾次小失誤中學習，就能把問題處理好。謝天謝地，我們現在還處在目前的位置。我們還沒能把這些教訓帶進賽季最後這段路程。我們仍然在可追趕的範圍內。", "tag": ["bg"]}, {"n": 33, "t": "08:48", "sp": "主持人", "en": "Uh let's go ahead to Matt Derrick.", "zh": "接下來請 Matt Derrick。", "tag": []}, {"n": 34, "t": "08:52", "sp": "Matt Derrick（記者）", "en": "Hey, coach, following up a bit on Pete's question about the the tackles. Uh what, you know, what did you like? What did you see or any concerns you had with the the guys yesterday, Jaylen and Josh? And how will the process play out this week deciding who's going to play against New England?", "zh": "嘿，教練，稍微追問 Pete 關於截鋒的問題。你喜歡什麼？你看到什麼，或對昨天的 Jaylen 和 Josh 有什麼擔憂？這週決定誰對新英格蘭上場的過程會如何進行？", "tag": ["oline"]}, {"n": 35, "t": "09:09", "sp": "Andy Reid", "en": "Yeah, we'll see how they're healthy uh going into this thing. Um and then just make a subjective decision there. I I thought we did some good things uh with more with the with the pass game part of it. Um you know, we wasn't pushing off quite as well on the run game part. Um and then um on the right side, um I thought Easy did uh some some good things in both the run and the pass. Uh but again, we'll we'll just see where see where this goes with it. It's a work in progress as we do this.", "zh": "嗯，我們會看他們的健康狀況如何，然後做一個主觀決定。我覺得我們在傳球方面做了一些不錯的事；跑陣方面的推進就沒那麼好。右側方面，我覺得 Easy 在跑陣和傳球都有一些好表現。但同樣地，我們再看發展如何。這是一個持續進行中的調整過程。", "tag": ["oline", "nopromise"]}, {"n": 36, "t": "09:51", "sp": "Matt Derrick（記者）", "en": "And a little bit different question that I asked you a couple of weeks ago about Creed. Um I know weather conditions yesterday, but you had another botched snap under center and there's been some inconsistencies with the with the ball getting back to Patrick location wise. What what can he do? Is Is just a a mental thing? Is it physical thing repetition wise? What's what's the kind of diagnosis here?", "zh": "再問一個稍有不同的問題，幾週前我問過你關於 Creed 的事。我知道昨天的天氣狀況，但你們又有一次 under center 開球失誤，而且球傳回 Patrick 手上的位置一直有些不一致。他能做什麼？這只是心理問題，還是身體／重複練習的問題？診斷是什麼？", "tag": ["snap"]}, {"n": 37, "t": "10:14", "sp": "Andy Reid", "en": "Yeah, we we got yeah, we've got to keep working at it and uh working through it. You get into a little bit of a slump on those on the gun snaps and um you know, we got to make sure we get that taken care of and then uh he and Patrick just have to it is normally not just one guy on the under center exchanges. So, um both of those two have to be on the same page.", "zh": "嗯，我們必須持續練習、克服它。Shotgun 開球方面會陷入一點低潮，我們必須確保把問題處理好。而且他和 Patrick 必須——under center 的交接通常不只是一個人的事。所以他們兩人都必須在同一頻率上。", "tag": ["snap"]}, {"n": 38, "t": "10:41", "sp": "主持人", "en": "Okay, coach, we've got two more. Go ahead, Vahe.", "zh": "好，教練，我們還有兩個問題。Vahe，請說。", "tag": []}, {"n": 39, "t": "10:45", "sp": "Vahe（記者）", "en": "Hey, Andy. Um, I know we've asked you about this before in different ways, but what, what is the coaching challenge when there's, when there's calls you disagree with, um, in, in, in the next week coming at, how do you, how do you work with that with guys when, when you don't think the calls are being assessed the way you'd like?", "zh": "嘿，Andy。我知道我們以前用不同方式問過你，但當出現你不同意的判罰時，教練面臨的挑戰是什麼？不只是在比賽當下，也包括接下來一週——當你認為判罰沒有以你希望的方式被評估時，你如何和球員處理這件事？", "tag": ["refs"]}, {"n": 40, "t": "11:07", "sp": "Andy Reid", "en": "Well, they give us an avenue to address those with the media. I with the media, with the officials, um not with the media, but with the officials. So, um I we try to make sure we learn from those and see what they're seeing and and then um especially after they have a chance to review them. and [clears throat] we take that feedback and take it back to the players.", "zh": "嗯，他們給了我們一個管道，可以向媒體——我是說向裁判提出這些問題，不是媒體，是裁判。我們努力從中學習，了解他們看到了什麼，尤其是在他們有機會複審之後。我們把這些回饋帶回給球員。", "tag": ["refs"]}, {"n": 41, "t": "11:34", "sp": "Vahe（記者）", "en": "Do do you yet have a feel for how they saw it yesterday and and and what coaching points there can be to deal with that?", "zh": "你是否已經了解他們昨天如何看待那些判罰，以及有什麼教練指導要點可以應對？", "tag": ["refs"]}, {"n": 42, "t": "11:43", "sp": "Andy Reid", "en": "No.", "zh": "還沒有。", "tag": ["refs"]}, {"n": 43, "t": "11:43", "sp": "主持人", "en": "Okay, coach, we've got one more. We'll go back to Sam. Go ahead, Sam.", "zh": "好，教練，我們還有最後一個問題。回到 Sam。Sam，請說。", "tag": []}, {"n": 44, "t": "11:54", "sp": "Sam（記者）", "en": "Andy, I just wanted to ask you about Cyrus. I I think Patrick described that that early play as a miscommunication. Just for for more perspective on that, is that something that he's not understanding pre-snap or just is that about looking at the coverage and adjusting to what you're seeing once the play starts?", "zh": "Andy，我想問你關於 Cyrus 的事。我想 Patrick 把比賽早期那一檔形容為溝通失誤。想多了解一點：那是他開球前沒理解，還是關於看防守覆蓋、並在進攻開始後依所見調整？", "tag": ["coverage"]}, {"n": 45, "t": "12:10", "sp": "Andy Reid", "en": "Yeah, I put it in the young category. [clears throat and cough] Is it learning on the run and uh that won't happen again. You know, he'll learn from that and uh he came back and had a nice play after that and uh but that was an opportunity for him there. It just it it was a look he hadn't seen and he's got it now and he'll work through it.", "zh": "嗯，我把它歸類為年輕球員的問題。他正在實戰中學習，那種事不會再發生。他會從中學習，而且之後他回來打出了好表現；但那原本是他的一個機會。那只是他沒見過的防守陣勢，現在他懂了，他會克服的。", "tag": ["coverage"]}];
+const REID_VID="Y3JHcSCeMQg";
+const RTAG={
+ penalties:["🚩","犯規罰碼","rule-penalties"],turnovers:["🔄","失誤球權","rule-turnovers"],drive:["🏈","一波進攻","rule-drive"],td:["🙌","達陣","rule-td"],
+ fg:["🥅","射門","rule-fg"],hamstring:["🦵","腿後肌","rule-hamstring"],oline:["🧱","進攻線","rule-oline"],option:["↗","speed option","rule-option"],
+ gun:["🔫","shotgun / under center","rule-gun"],snap:["🤲","開球交接","rule-snap"],snaps:["⏱","上場檔數","rule-snaps"],coverage:["🛡","防守覆蓋","rule-coverage"],
+ refs:["🦓","裁判與挑戰","rule-refs"],resp:["🎯","先扛責任","cul-2"],nopromise:["🤐","不保證人事","cul-3"],calm:["🧊","情緒降溫","cul-5"],bg:["🗺","賽季背景","bg"]
+};
+const REID_ONELINE="這不是賽後抱怨大會，而是一場「責任分配」的公開表演：教練先把敗因（犯規罰碼、失誤球權）說清楚，再把責任往自己身上攬（my primary responsibility），同時保護球員、保留戰術與人事底牌。聽懂這層文化，就聽懂了 Reid 每句話為什麼這樣說。";
+const REID_CULTURE=[
+ {id:"cul-1",ic:"🎤",t:"賽後記者會是例行公事，也是球隊的門面",refs:[3],
+  b:"NFL 教練與四分衛賽後必須面對媒體（media availability）。問題由跟隊記者（beat reporters）輪流提問，主持人依序點名 Sam、Pete、Jesse、Soren、Matt Foster、Matt Derrick、Vahe——誰先問、誰追問，都有默契。Reid 開場先自述（opening statement），結尾說 time's yours（時間交給你們），是把話語權交給記者的固定句式。",
+  en:"So, with that, time's yours."},
+ {id:"cul-2",ic:"🎯",t:"先扛責任：教練語言的第一原則",refs:[3,11,16],
+  b:"Reid 反覆說 my responsibility／my primary responsibility；Mahomes 同樣說 too many mistakes, obviously starting with me。這是美式職業運動的領導文化：<b>公開場合先自責、私下再檢討</b>。好處有三：保護年輕球員不被媒體圍攻、維持更衣室信任、向老闆與球迷展現擔當。聽到教練自責，不代表戰術真的全錯，而是他在做「責任管理」。",
+  en:"It's my primary responsibility."},
+ {id:"cul-3",ic:"🤐",t:"不公開批評球員、不保證人事",refs:[13,29,35],
+  b:"問進攻線五人是否續用、截鋒誰上場、Emmit 為何觸球少，Reid 一律 I'm not going to make any promises、we'll see、subjective decision。傷病名單與先發安排是競爭情報，提前公開等於幫對手備戰；公開點名批評則會破壞球員信心。記者明知問不到答案仍要問，因為「教練拒絕承諾」本身就是新聞。",
+  en:"I'm not going to make any promises on that."},
+ {id:"cul-4",ic:"🦓",t:"不罵裁判：判罰爭議走聯盟管道",refs:[40,42],
+  b:"Vahe 問不同意判罰怎麼辦，Reid 說聯盟有管道向裁判（officials）提出、複審後把回饋帶回球員；被追問裁判怎麼看昨天判罰，只答「No.」（還沒有）。NFL 對公開批評裁判會罰款，教練因此把不滿留在體制內。Mahomes 也說球場沒重播、看不到旗子原因，所以不評論。<b>不評論判罰不是沒意見，是職業紀律。</b>",
+  en:"They give us an avenue to address those with the officials."},
+ {id:"cul-5",ic:"🧊",t:"場邊情緒要降溫",refs:[18,21,23],
+  b:"Travis Kelce 場邊激動想跑陣，Reid 先說不記得，被讀唇追問後承認，然後一句 I listen to it and move on.（我聽完就繼續往前）帶過。明星球員場邊嗆教練是媒體最愛的戲碼，教練的任務是把戲碼降溫成「溝通」，避免變成將帥不和的新聞。",
+  en:"I listen to it and move on."},
+ {id:"cul-6",ic:"🗣",t:"教練的口頭禪就是戰術觀",refs:[3,11,32,35,37],
+  b:"這些不是廢話，而是把複雜問題壓縮成全隊聽得懂的口號：問題不在天賦，在關鍵一檔的執行。",
+  phrases:[["we've got to…","我們必須……"],["take care of business","把事情處理好"],["get over the hump","跨過這個坎"],["within striking distance","在可追趕範圍內"],["a work in progress","進行中的調整"],["on the same page","在同一頻率上"]]}
+];
+const REID_BG=[
+ ["Kansas City Chiefs 堪薩斯市酋長隊","主教練 Andy Reid、四分衛 Patrick Mahomes、近端鋒 Travis Kelce。Reid＋Mahomes 是近年 NFL 最成功的教練—四分衛組合之一，球隊文化以進攻創造力與「關鍵時刻有人站出來」著稱。"],
+ ["Cincinnati Bengals 辛辛那提孟加拉虎隊","四分衛 Joe Burrow。兩隊近年多次在季後賽交手，Bengals 是少數能與 Chiefs 互有勝負的對手，因此這場 30–20 不只是例行賽一敗，而是「老對手又贏了」的心理戰。"],
+ ["本場脈絡","Chiefs 三連客場對強隊（[31]），四敗有三場打到最後一刻（[3]）。Reid 與 Mahomes 的診斷一致：不是被打爆，而是犯規罰碼＋失誤球權＋小失誤累積。下一場對手是 New England（[34]），記者已在問截鋒人選——記者會同時是「檢討上一場」與「備戰下一場」的交界。"],
+ ["兄弟情誼","做出關鍵防守的 Bryan Cook 與 Mahomes 賽後仍互稱兄弟。NFL 球員流動頻繁，今天的對手可能是昔日隊友，賽後擁抱致意是文化常態，與場上對抗並不矛盾。"]
+];
+const REID_RULES=[
+ {id:"rule-penalties",en:"penalties",zh:"犯規罰碼",refs:[3],b:"犯規的處罰不是罰球，而是<b>退碼數</b>：進攻犯規往後退（常見 5 碼、10 碼），防守犯規往前送碼，嚴重者自動首攻。黃旗（flag）丟在地上代表裁判看到犯規。退碼會把進攻推進「三檔長碼數」的困境，傳球被迫冒險，失誤機率上升——Mahomes 說小失誤會累積放大，就是這個道理。",go:"u4:fouls"},
+ {id:"rule-turnovers",en:"turnovers",zh:"失誤球權",refs:[3,11],b:"球權非自願交給對方，主要兩種：<b>interception 抄截</b>（傳球被防守接走）與 <b>fumble 掉球</b>（持球被打掉、對方撿回）。Reid 說下半場三波進攻攻下兩次達陣、第三波死於 turnover——球權是 NFL 最貴的資源，一次失誤等於少一次得分機會、還送對方好位置。"},
+ {id:"rule-drive",en:"series／drive",zh:"一波進攻",refs:[6,11],b:"進攻方從拿到球到得分、棄踢或失誤為止叫一波 drive，Reid 用 series。規則骨架：<b>四檔（downs）內推進 10 碼</b>，成功就重新獲得四檔（first down 首攻），失敗通常第四檔棄踢（punt）。聽懂 downs，才聽懂為什麼「三檔長碼數」可怕、「一檔達陣」（first and goal）珍貴。",go:"u3:bug"},
+ {id:"rule-td",en:"touchdown・punch it in",zh:"達陣・把球打進去",refs:[11],b:"持球進入對方達陣區（end zone）得 6 分，之後可踢附加分（1 分）或打兩分轉換（2 分）。punch it in 是俚語：推進到門前了，把球「打進去」完成達陣。Reid 抱怨的正是推進有效、臨門一腳沒打進。",go:"u5:scoring"},
+ {id:"rule-fg",en:"field goal",zh:"射門",refs:[7,8],b:"把球踢進球門柱之間得 3 分。上半場剩 7 秒，Reid 選擇射門而非再打一檔：再打一檔可能達陣 6 分，也可能失誤或時間耗盡 0 分；先拿 3 分，且下半場開球後球權還在自己這邊——這是<b>風險管理</b>，也是教練最常被質疑、卻最能體現性格的決策。",go:"u4:fourth"},
+ {id:"rule-hamstring",en:"hamstring",zh:"腿後肌",refs:[5,6],b:"大腿後側肌群，四分衛加速、切邊線、發力傳球都要用。Mahomes 被拉了一下還能跑陣，Reid 說情況不錯。記者第一題先問傷勢，因為四分衛健康決定整隊命運；教練回答通常保守樂觀，既安撫球迷也不洩漏傷情細節。"},
+ {id:"rule-oline",en:"guards・tackles",zh:"護鋒・截鋒・進攻線",refs:[13,34,35],b:"進攻線五人：中央 center 中鋒開球，兩側 guards 護鋒，最外側 tackles 截鋒。截鋒負責擋住邊路衝傳手、保護四分衛盲側，是最貴也最難補的位置。Reid 說護鋒好、截鋒傷癒生疏（rust）——進攻線講求五人默契，重組後傳球保護（pass protection）與跑陣開路都要重新磨合。",go:"u2:positions"},
+ {id:"rule-option",en:"speed option・get the edge",zh:"速度選項跑陣・攻到邊路",refs:[15,16],b:"2 碼線一檔達陣，Reid 叫 speed option：四分衛帶球往邊路跑，依防守反應決定自己跑或橫傳給跟進的跑衛。關鍵是 get the edge（攻到邊路外側）；對方防守前線（front）站位與預期不同，邊路被封死。Reid 認錯「重來會選不同戰術」——短碼數達陣區空間壓縮，戰術選擇錯誤幾乎無法靠球員硬救。",go:"u4:mind"},
+ {id:"rule-gun",en:"shotgun vs under center",zh:"霰彈槍陣型 vs 中鋒正後方",refs:[24,25,37],b:"<b>under center</b>：四分衛貼在中鋒身後接球，利於跑陣與假動作；<b>shotgun</b>：四分衛退後約 5 碼接長傳開球，視野好、傳球快，但跑陣意圖較明顯。記者用數據質疑 shotgun 變多，Reid 回「我不數陣型，只選情境最好的」——陣型是手段，推進得分才是目的（bottom line）。",go:"u4:offense"},
+ {id:"rule-snap",en:"snap・botched snap",zh:"開球・開球失誤",refs:[36,37],b:"中鋒把球交給四分衛叫 snap；under center 是手遞手交接（exchange），shotgun 是長傳（gun snap）。Creed Humphrey 開球位置不一致、出現 botched snap，Reid 說這是低潮（slump）、交接是兩人的事、要 on the same page。開球失誤輕則浪費一檔，重則掉球失誤球權。"},
+ {id:"rule-snaps",en:"snaps（上場檔數）",zh:"上場檔數",refs:[29],b:"球員參與的檔數。KT 的 snaps 比 Emmit 多，代表教練團目前的信任排序。記者問觸球少，其實在問「年輕跑衛是不是被冷凍」；Reid 用「贏了就不是問題」轉移（deflect），是記者會常見的太極。"},
+ {id:"rule-coverage",en:"coverage・look・miscommunication",zh:"防守覆蓋・防守陣勢・溝通失誤",refs:[44,45],b:"Coverage 是防守如何分配人盯人或區域；look 是開球前防守擺出的樣子。Cyrus 早期失誤是沒見過的 look 導致溝通失誤，Reid 歸類「年輕、實戰學習」。Mahomes 談 Travis 一對一（one-on-one matchup）、防守把注意力放 Josh 身上，則是覆蓋資源分配：防守人手有限，壓一邊就漏另一邊，進攻的藝術就是找到被漏的那個。",go:"u4:defense"},
+ {id:"rule-throw",en:"throw it away",zh:"把球丟掉",refs:[],mref:"Mahomes 00:37、02:36",b:"機會不在時，四分衛故意把球傳出界外或無人處，寧可浪費一檔也不被抄截或擒殺（sack）。這是 Mahomes 本場的自我課題：信心讓他想做致勝一擊，但團隊比賽要學會讓防守與隊友接手。與 Reid 的「把球員放在更好位置」互為表裡——教練設計選項，四分衛做取捨。"},
+ {id:"rule-back",en:"back shoulder",zh:"後肩傳球",refs:[],mref:"Mahomes 08:39",b:"把球傳到接球員遠離防守者那一側肩膀後方，接球員轉身接球、防守者來不及回頭。是信任與默契的極致表現，也呼應 Cyrus 溝通失誤後「回應」的主題：失誤後下一球還敢信任隊友。"},
+ {id:"rule-refs",en:"coaching challenge・officials",zh:"教練挑戰・裁判組",refs:[39,40,41,42],b:"比賽中教練可丟紅旗挑戰（challenge）部分判決，複審推翻才成功，失敗扣暫停。賽後則透過聯盟管道向裁判組提出疑問，取得解釋再教育球員——Reid 說的正是後者。理解這點，就懂他為什麼不公開罵判罰：體制內溝通比媒體放話有用。",go:"u4:challenge"}
+];
+const REID_TWO="Reid 與 Mahomes 說的是同一個故事的兩個版本：教練版是「我把人放錯位置」，四分衛版是「失誤從我開始」。敗因清單完全一致——犯規罰碼、失誤球權、小失誤累積、關鍵一檔沒把握。文化上，這叫 <b>accountability（當責）</b>：領袖先認，球隊才敢檢討；規則上，這叫 <b>margin（容錯空間）</b>：強隊對決勝負差一檔，誰先犯錯誰輸。把這兩層一起聽，每句 we've got to 後面接的，都是這支球隊的價值觀。";
+const REID_STEPS=[["開場定調",[3],"先聽 Reid 開場，再對照 Mahomes 開場，看兩人如何用一句話定調。"],["決策＋理由",[7,8,15,16],"聽射門決策與 speed option，練習「決策＋理由」的英文結構。"],["短答的紀律",[39,40,41,42],"最後聽判罰，體會短答「No.」背後的職業紀律。"]];
+const REID_CULTURE_QUIZ=[
+ {id:"rc1",q:"Reid 一再說 It's my primary responsibility，最主要的用意是？",o:["承認戰術全部錯了，準備辭職","公開場合先攬責，保護球員、維持更衣室信任","把責任推給球員","回答記者的傷勢問題"],a:1,ex:"教練自責是「責任管理」：公開先扛、私下再檢討。"},
+ {id:"rc2",q:"問到截鋒人選，Reid 答 I'm not going to make any promises。為什麼教練不公開人事？",o:["他還沒看過比賽","先發與傷病是競爭情報，提早公開等於幫對手備戰","聯盟規定不能講球員名字","他忘了球員是誰"],a:1,ex:"人事與傷病是情報；拒絕承諾本身就是新聞。"},
+ {id:"rc3",q:"被問裁判怎麼看昨天的判罰，Reid 只答「No.」。這代表？",o:["他認同所有判罰","他把不滿留在聯盟管道，不公開批評裁判","他沒聽懂問題","他要記者去問裁判"],a:1,ex:"NFL 對公開批評裁判會罰款，爭議走體制內管道。"},
+ {id:"rc4",q:"上半場剩 7 秒，Reid 選射門而不是再打一檔，背後的考量是？",o:["射門比達陣分數高","先確定拿 3 分，而且下半場球權在自己這邊——風險管理","射門可以停錶","規定最後 7 秒只能射門"],a:1,ex:"再打一檔可能 6 分也可能 0 分；先拿 3 分是風險管理。"},
+ {id:"rc5",q:"penalties 在這份學習單譯成「犯規罰碼」，因為美式足球的犯規處罰主要是？",o:["罰球","黃牌罰下場","退碼數或送碼數","扣一次暫停"],a:2,ex:"進攻犯規往後退、防守犯規往前送碼，嚴重者自動首攻。"},
+ {id:"rc6",q:"Travis 場邊想跑陣，Reid 說 I listen to it and move on. 這句話的作用是？",o:["把將帥衝突降溫成正常溝通","宣布 Travis 被禁賽","承認兩人吵翻","說自己聽不清楚"],a:0,ex:"教練的任務是把媒體愛的戲碼降溫成「溝通」。"}
+];
+
 </script>
 <script>
 {
@@ -1055,7 +1152,7 @@ const UNIT_META={
  u6:["🎙","6",["看比賽精華、聽轉播節奏","跟讀 14 句轉播口白","聽出幾檔幾碼"]],
  u7:["📚","7",["認得 100 個足球核心單字","點字聽發音、自我檢測"]],
  u8:["🧩","8",["掌握 50 個道地語塊","把球場語塊用進生活"]],
- u9:["🧢","9",["聽懂 Reid 怎麼攬責","換句話說、換個字說","原音解密：漫畫 vs 原話"]],
+ u9:["🧢","9",["讀完整場記者會逐字稿（中英對照）","看懂 NFL 記者會文化與 15 項規則","聽懂 Reid 怎麼攬責、換句話說"]],
  u10:["⭐","10",["聽懂 Mahomes 的賽後檢討","學會他的語塊與句型"]],
  u11:["🎧","11",["逐段精讀 75 段記者會","切分語塊、對準重音","錄音並和原句比對"]],
  u12:["❤","12",["三塊基石：發音、經典、Football","魔術師的精準重複","大師的共同點"]],
@@ -1458,6 +1555,8 @@ function speakerV(u,src){
   const nm=src==="reid"?"Andy Reid":"Patrick Mahomes";const s=curSub(u);
   let h=head(u==="u9"?"單元 9":"單元 10",`跟著 ${nm} 學英文`,src==="reid"?"Chiefs 總教練輸球後怎麼檢討自己：把球員放在更好的位置，是我的主要責任。":"四分衛輸球後怎麼攬責：失誤太多，從我開始。")+subnav(u);
   if(s==="video"){h+=`<section class="card">${video(src)}</section><section class="card"><h3 class="serif">中文伴讀・章節摘要</h3>`+CHAPTER_SUMMARIES.filter(c=>c.src===src).map(c=>`<div class="mt3"><p style="font-weight:700">${esc(c.title)} <span class="time">${esc(c.range)}</span></p><p class="small dim mt1">${esc(c.summary)}</p></div>`).join("")+`</section>`;}
+  if(s==="tx")h+=txV();
+  if(s==="culture")h+=cultureV();
   if(s==="golden")h+=goldenList(GOLDEN.filter(g=>g.src===src));
   if(s==="chunks")h+=chunkGrid(CHUNKS.filter(c=>c.src===src));
   if(s==="para")h+=`<p class="sub mt3">同一句話，不同表達方式——意思不變，說法變了。</p>`+paraList(PARAPHRASES.filter(p=>p.src===src));
@@ -1466,6 +1565,46 @@ function speakerV(u,src){
   if(s==="quiz")h+=quizList(QUIZ.filter(q=>q.src===src));
   return h+unitEnd(u);
 }
+
+/* ---------- Reid 完整逐字稿 ---------- */
+const sec=t=>{const m=String(t).split(":");return (+m[0])*60+(+m[1]);};
+const spkKind=n=>/Andy Reid/.test(n)?"reid":/主持人/.test(n)?"host":"rep";
+function txV(){const mode=S.txMode||"bi",only=!!S.txOnlyReid,q=(S.txQ||"").trim().toLowerCase();
+  const list=REID_TX.filter(x=>(!only||spkKind(x.sp)==="reid")&&(!q||(x.en+" "+x.zh+" "+x.sp).toLowerCase().indexOf(q)>=0));
+  const reps=[...new Set(REID_TX.filter(x=>spkKind(x.sp)==="rep").map(x=>x.sp.replace(/（記者）/,"")))];
+  let h=`<section class="card"><div class="vwrap"><iframe id="txyt" src="https://www.youtube-nocookie.com/embed/${REID_VID}?rel=0" title="Andy Reid 賽後記者會" loading="lazy" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+   <div class="txmeta"><p><b>Chiefs coach Andy Reid addresses loss to Bengals</b></p><p class="small dim">KSHB 41・12:37・45 段・Bengals 30–20 Chiefs（辛辛那提）</p>
+   <p class="small dim mt1">英文為 YouTube 自動字幕去重分段，保留辨識原貌；講者依介紹與上下文推斷；中文依語意翻譯。時間是段落開始時間，按 ▶ 會從那一段播放。</p>
+   <p class="small mt1">提問記者：${reps.map(r=>`<span class="txrep">${esc(r)}</span>`).join("")}</p></div></section>
+  <div class="txbar noprint" role="group" aria-label="逐字稿顯示">
+   <div class="seg">${[["bi","中英對照"],["en","只看英文"],["zh","只看中文"]].map(m=>`<button type="button" class="pill" data-txmode="${m[0]}" aria-pressed="${mode===m[0]}">${m[1]}</button>`).join("")}</div>
+   <label class="pill txck"><input type="checkbox" data-txonly ${only?"checked":""}> 只看 Reid 回答</label>
+   <input type="search" class="txq" data-txq value="${esc(S.txQ||"")}" placeholder="搜尋：responsibility、射門、Travis…" aria-label="搜尋逐字稿">
+   <button type="button" class="pill" data-txprint="1">🖨 列印逐字稿</button></div>
+  <p class="small dim"><span id="txcount">${list.length===REID_TX.length?`共 ${list.length} 段`:`找到 ${list.length} / ${REID_TX.length} 段`}</span>・點英文單字可聽發音・標籤可跳到「文化與規則」的解說</p>
+  <ol class="txlist">`;
+  h+=list.map(x=>{const k=spkKind(x.sp);const long=k==="reid"&&x.en.length>60;
+    return `<li class="txp ${k}" id="tx-${x.n}"><div class="txh"><span class="txn">${x.n}</span><b class="txs">${esc(x.sp)}</b><button type="button" class="time txt" data-ytseek="${sec(x.t)}" title="從這段播放影片">▶ ${esc(x.t)}</button>
+      ${x.tag.map(t=>{const g=RTAG[t];return g?`<button type="button" class="txtag" data-culgo="${g[2]}">${g[0]} ${esc(g[1])}</button>`:"";}).join("")}</div>
+     ${mode!=="zh"?`<p class="en txen">${ew(x.en)}</p>`:""}${mode!=="en"?`<p class="txzh">${esc(x.zh)}</p>`:""}
+     ${k==="reid"&&mode!=="zh"?`<div class="btns">${sp(x.en,null,"朗讀")}${long?recBlockBtn(x.n):""}</div>`:""}${k==="reid"&&x.en.length<=200&&mode!=="zh"?blk(x.en):""}</li>`;}).join("");
+  return h+`</ol>${list.length?"":`<p class="feedback bad">找不到符合的段落，換個關鍵字試試。</p>`}<div class="btns"><button type="button" class="pill gold" data-sub="u9:culture">下一步：文化與規則 →</button><button type="button" class="pill" data-target="u11" data-subgo="shadow">到單元 11 跟讀錄音 →</button></div>`;}
+function recBlockBtn(n){return `<button type="button" class="pill" data-target="u11" data-subgo="read" title="到單元 11 逐段精讀">📖 逐段精讀</button>`;}
+function refChips(refs){return refs.map(r=>`<button type="button" class="txref" data-txgo="${r}">[${r}]</button>`).join("");}
+function cultureV(){let h=`<section class="card oneline"><p class="kick">一句話讀懂這場記者會</p><p class="serif" style="font-size:19px;line-height:1.7">${esc(REID_ONELINE)}</p></section>
+  <div class="toc card noprint" role="navigation" aria-label="本頁目錄"><b>本頁目錄</b>${[["cul","🎤 NFL 記者會文化"],["bg","🗺 Chiefs vs Bengals 背景"],["rules","📘 規則與術語 15 項"],["two","🤝 兩場記者會一起看"],["steps","🎧 跟讀三步驟"],["rcq","✅ 文化小測驗"]].map(t=>`<button type="button" class="pill" data-jumpid="${t[0]}">${t[1]}</button>`).join("")}</div>`;
+  h+=`<h3 class="serif sect" id="cul">🎤 NFL 記者會文化</h3><div class="culgrid">`+REID_CULTURE.map((c,i)=>`<article class="card cul" id="${c.id}"><p class="kick">文化 ${i+1}</p><h4 class="serif">${c.ic} ${esc(c.t)}</h4><p>${c.b}</p>
+    ${c.en?`<p class="en mt2 quote">“${ew(c.en)}”</p><div class="btns">${sp(c.en,null,"聽")}</div>`:""}
+    ${c.phrases?`<div class="phr">${c.phrases.map(p=>`<div><b class="en">${ew(p[0])}</b><span>${esc(p[1])}</span>${sp(p[0].replace(/…/,""),null,"聽")}</div>`).join("")}</div>`:""}
+    <p class="small dim mt2">逐字稿段落：${refChips(c.refs)}</p></article>`).join("")+`</div>`;
+  h+=`<h3 class="serif sect" id="bg">🗺 Chiefs vs Bengals 背景</h3><div class="grid2">`+REID_BG.map(b=>`<article class="card"><h4 class="serif">${esc(b[0])}</h4><p>${esc(b[1]).replace(/\[(\d+)\]/g,(m,n)=>`<button type="button" class="txref" data-txgo="${n}">[${n}]</button>`)}</p></article>`).join("")+`</div>`;
+  h+=`<h3 class="serif sect" id="rules">📘 規則與術語 15 項</h3><p class="small dim">一般 NFL 規則解說，比賽細節以逐字稿為準。penalties 一律譯「犯規罰碼」。</p><div class="rulegrid">`+REID_RULES.map((r,i)=>`<details class="card rule" id="${r.id}"${S.ruleOpen&&S.ruleOpen[r.id]?" open":""}><summary><span class="rn">${i+1}</span><span><b class="en">${esc(r.en)}</b><small>${esc(r.zh)}</small></span></summary>
+     <div class="rb"><div class="btns">${sp(r.en.replace(/（.*?）/,"").replace(/・/g,", "),null,"聽術語")}</div><p>${r.b}</p><p class="small dim mt2">${r.refs.length?`逐字稿段落：${refChips(r.refs)}`:`出處：${esc(r.mref||"")}（Mahomes 記者會）`}</p>
+     ${r.go?`<div class="btns"><button type="button" class="pill" data-target="${r.go.split(":")[0]}" data-subgo="${r.go.split(":")[1]}">看相關圖解與練習 →</button></div>`:""}</div></details>`).join("")+`</div>`;
+  h+=`<section class="card two" id="two"><h3 class="serif">🤝 把兩場記者會一起看</h3><p>${REID_TWO}</p><div class="btns"><button type="button" class="pill" data-target="u10">看 Mahomes 記者會 →</button></div></section>`;
+  h+=`<section class="card" id="steps"><h3 class="serif">🎧 跟讀三步驟</h3><ol class="route">${REID_STEPS.map(s=>`<li><b>${esc(s[0])}</b><span>${esc(s[2])} ${refChips(s[1])}</span></li>`).join("")}</ol><div class="btns"><button type="button" class="pill main" data-target="u11" data-subgo="shadow">開始跟讀錄音 →</button></div></section>`;
+  h+=`<h3 class="serif sect" id="rcq">✅ 文化小測驗</h3>`+REID_CULTURE_QUIZ.map((q,i)=>mcq("rcq:"+q.id,{q:q.q,options:q.o,answer:q.a,explain:q.ex},i)).join("");
+  return h;}
 function decodeV(){
   let h=`<section class="card"><div class="imgwrap"><img src="${IMG.s9}" alt="實戰筆記：記者會原音解密（示意稿）"></div><p class="small dim mt2">簡報這張打字稿是示意版。以下才是記者會原音逐字稿。</p></section>
    <section class="card"><h3 class="serif">① 點出攬責的語塊</h3><p class="small dim">點選「把責任放到自己身上」的片段（可多選），再按檢查。</p></section>`;
@@ -1968,6 +2107,9 @@ function go(t){if(!VIEWS[t])t="home";tab=t;recState={id:null,rec:false,url:null,
 
 /* ---------- 事件 ---------- */
 document.addEventListener("input",e=>{const t=e.target;
+  if(t.matches&&t.matches("[data-txq]")){S.txQ=t.value;const q=t.value.trim().toLowerCase();let n=0;const tot=document.querySelectorAll(".txp").length;
+    REID_TX.forEach(x=>{const li=document.getElementById("tx-"+x.n);if(!li)return;const ok=!q||(x.en+" "+x.zh+" "+x.sp).toLowerCase().indexOf(q)>=0;li.hidden=!ok;if(ok)n++;});
+    const c=document.getElementById("txcount");if(c)c.textContent=q?`找到 ${n} 段`:`共 ${n} 段`;return;}
   if(t.dataset.podseek!=null){POD.currentTime=+t.value;podSync();return;}
   if(t.id==="rate"){S.rate=Number(t.value);save();document.getElementById("rv").textContent=S.rate.toFixed(1)+"x";return;}
   if(t.dataset.input){S.inputs[t.dataset.input]=t.value;save();return;}
@@ -1978,6 +2120,7 @@ document.addEventListener("input",e=>{const t=e.target;
 });
 function addGoal(){const inp=document.querySelector("[data-goalnew]");const v=inp&&inp.value.trim();if(!v){toast("先寫一個目標");return;}const k=planKey(S.planScope||"w",planOff)[0];(S.plans[k]=S.plans[k]||[]).push({t:v,done:false});save();render(true);const n=document.querySelector("[data-goalnew]");if(n)n.focus();}
 document.addEventListener("change",e=>{const t=e.target;
+  if(t.matches&&t.matches("[data-txonly]")){S.txOnlyReid=t.checked;save();render(true);return;}
   if(t.dataset.blktoggle!=null){S.showBlocks=t.checked;save();render(true);toast(S.showBlocks?"顯示 SoR 注音積木":"隱藏 SoR 注音積木");return;}
   if(t.dataset.goal!=null){const k=planKey(S.planScope||"w",planOff)[0];const g=(S.plans[k]||[])[+t.dataset.goal];if(g){g.done=t.checked;save();render(true);}return;}
   if(t.id==="jump"){go(t.value);return;}
@@ -2014,6 +2157,12 @@ document.addEventListener("click",e=>{let el;
   if(el=C(e,"[data-goaladd]")){addGoal();return;}
   if(el=C(e,"[data-goaltpl]")){const sc=S.planScope||"w",k=planKey(sc,planOff)[0];const g=S.plans[k]||(S.plans[k]=[]);PLAN_TPL[sc].forEach(t=>{if(!g.some(x=>x.t===t))g.push({t,done:false});});save();render(true);return;}
   if(el=C(e,"[data-target]")){if(el.dataset.subgo)sub[el.dataset.target]=el.dataset.subgo;go(el.dataset.target);if(el.dataset.poem){const pc=document.getElementById("poem");if(pc)pc.scrollIntoView({block:"start"});window.scrollBy(0,-110);}return;}
+  if(el=C(e,"[data-txmode]")){S.txMode=el.dataset.txmode;save();render(true);return;}
+  if(el=C(e,"[data-ytseek]")){const f=document.getElementById("txyt");if(f){f.src=`https://www.youtube-nocookie.com/embed/${REID_VID}?rel=0&autoplay=1&start=${el.dataset.ytseek}`;f.scrollIntoView({block:"center",behavior:"smooth"});}else window.open(`https://youtu.be/${REID_VID}?t=${el.dataset.ytseek}`,"_blank");return;}
+  if(el=C(e,"[data-culgo]")){const id=el.dataset.culgo;sub.u9="culture";if(!S.ruleOpen)S.ruleOpen={};S.ruleOpen[id]=true;render();setTimeout(()=>{const t=document.getElementById(id);if(t){t.scrollIntoView({block:"start"});window.scrollBy(0,-110);t.classList.add("flash");}},30);return;}
+  if(el=C(e,"[data-txgo]")){const n=el.dataset.txgo;sub.u9="tx";S.txQ="";S.txOnlyReid=false;render();setTimeout(()=>{const t=document.getElementById("tx-"+n);if(t){t.scrollIntoView({block:"start"});window.scrollBy(0,-110);t.classList.add("flash");}},30);return;}
+  if(el=C(e,"[data-jumpid]")){const t=document.getElementById(el.dataset.jumpid);if(t){t.scrollIntoView({block:"start"});window.scrollBy(0,-110);}return;}
+  if(el=C(e,"[data-txprint]")){try{window.print();}catch(err){toast("這個預覽環境不能列印，請在 GitHub 網頁版列印");}return;}
   if(el=C(e,"[data-sub]")){const p=el.dataset.sub.split(":");sub[p[0]]=p[1];recState={id:null,rec:false,url:null,err:""};render();const a=document.querySelector(".subnav");if(a)a.scrollIntoView({block:"start"});window.scrollBy(0,-120);return;}
   if(el=C(e,"[data-filt]")){const p=el.dataset.filt.split(":");filt[p[0]]=p.slice(1).join(":");shadowIdx=0;vocabQ=null;render(true);return;}
   if(el=C(e,"[data-voice]")){S.voice=el.dataset.voice;save();render(true);if(S.voice==="kokoro")toast("Kokoro AI 錄音：魔術師的句子有錄音（★），其他句子用美式朗讀");return;}
