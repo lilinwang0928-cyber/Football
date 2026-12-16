@@ -373,6 +373,14 @@ table.t th{font-family:var(--f-num);letter-spacing:.06em;text-transform:uppercas
 @media(max-width:520px){.quick{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.quick button{font-size:11.5px;padding:8px 2px}.quick button span{font-size:19px}.card{padding:15px}}
 .foot{margin-top:40px}
 
+
+.sorblk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:8px;padding:6px 10px;border:1px dashed color-mix(in srgb,var(--gold) 60%,transparent);border-radius:10px;background:color-mix(in srgb,var(--gold2) 7%,var(--surface));font-size:13px}
+.sorblk img{max-width:100%;height:auto;display:block}
+.sorlab{font-weight:800;color:var(--gold);font-size:12px;white-space:nowrap}
+.sorv{font-size:18px;letter-spacing:.05em}
+.sorgo{min-height:30px;padding:2px 11px;font-size:13px}
+.vw .sorblk{padding:4px 6px;gap:4px}.vw .sorblk .small{display:none}
+.sorck{display:inline-flex;align-items:center;gap:4px;cursor:pointer}.sorck input{width:15px;height:15px;accent-color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -898,7 +906,7 @@ const CH50=LIFE.concat(CHUNKS.filter(c=>c.src==="reid").slice(0,20),CHUNKS.filte
 const LS="football-english-v1";
 const EMPTY={done:{},learned:[],ans:{},practiced:[],shadowed:[],known:[],hideZh:false,hideEn:false,voice:"us",rate:0.9,
  recall:{},domino:false,sort:{},sortChecked:false,match:{},matchChecked:false,plan:{},depth:"",hl:{},hlChecked:{},cloze:{},clozeChecked:false,
- order:[],matrix:{},matrixChecked:false,funnel:{},funnelChecked:false,venn:false,inputs:{},segCuts:{},segChecked:{},cmCloze:{},cmChecked:false,score:{kc:20,cin:30,log:[]},decide:"",driveIdx:0,fd:null,form:"4-3",offForm:"uc",fourth:{},chal:{},theme:"auto",checkins:{},plans:{},planScope:"w",ckDraft:null};
+ order:[],matrix:{},matrixChecked:false,funnel:{},funnelChecked:false,venn:false,inputs:{},segCuts:{},segChecked:{},cmCloze:{},cmChecked:false,score:{kc:20,cin:30,log:[]},decide:"",driveIdx:0,fd:null,form:"4-3",offForm:"uc",fourth:{},chal:{},showBlocks:true,theme:"auto",checkins:{},plans:{},planScope:"w",ckDraft:null};
 function clone(o){return JSON.parse(JSON.stringify(o));}
 function load(){
   try{const r=localStorage.getItem(LS);if(r){const p=JSON.parse(r);for(const k in EMPTY)if(p[k]===undefined)p[k]=clone(EMPTY[k]);return p;}}catch(e){}
@@ -959,6 +967,14 @@ function zhsp(text){const inner="🗣 中文說明";return `<button type="button
 
 /* ---------- 錄音 ---------- */
 let recorder=null,recChunks=[];
+
+/* ===== SoR 專利注音積木 ===== */
+/* SORBLOCKS：之後放入積木資料。key＝英文原文；值為圖片路徑（img/blk/xxx.webp）或積木文字 */
+const SORBLOCKS={};
+const SORTONE="https://sor-tone.web.app/";
+function blk(text){if(!S.showBlocks)return "";const v=SORBLOCKS[text];
+  return `<div class="sorblk"><span class="sorlab">🧱 SoR 注音積木</span>${v?(/\.(webp|png|jpe?g|svg)$/i.test(v)?`<img src="${esc(v)}" alt="SoR 注音積木：${esc(text)}">`:`<span class="sorv">${esc(v)}</span>`):`<a class="pill sorgo" href="${SORTONE}" target="_blank" rel="noreferrer" data-copyblk="${esc(text)}">查積木 ↗</a><span class="small dim">複製這句，到英文口說一點通「打字輸入」貼上</span>`}</div>`;}
+
 /* ---------- 共用元件 ---------- */
 const srcTag=s=>{const o=SOURCES[s]||{short:s,color:"#888"};return `<span class="src"><span class="dot" style="background:${o.color}"></span>${esc(o.short)}</span>`;};
 function check(id,label){const d=has(S.learned,id);return `<button type="button" class="pill${d?" on":""}" data-learn="${esc(id)}" aria-pressed="${d}">${d?"✓ 已學會":"標記學會"}</button>`;}
@@ -1003,11 +1019,11 @@ function mcq(key,q,idx){
 const quizList=items=>items.map((q,i)=>mcq("quiz:"+q.id,q,i)).join("");
 
 function goldenList(items){return items.map(g=>`<article class="card"><div class="row between">${srcTag(g.src)}<span class="time">${esc(g.time)}</span></div>
-  <p class="quote mt2">${ew(g.en)}</p>${S.hideZh?"":`<p class="mt1">${esc(g.zh)}</p>`}<p class="small dim mt1">${esc(g.note||"")}</p>
+  <p class="quote mt2">${ew(g.en)}</p>${blk(g.en)}${S.hideZh?"":`<p class="mt1">${esc(g.zh)}</p>`}<p class="small dim mt1">${esc(g.note||"")}</p>
   <div class="btns">${sp(g.en,g.audioId)}${check(g.id)}</div></article>`).join("");}
 function chunkGrid(items){return `<div class="grid2">`+items.map(c=>{const f=!!flipped[c.id];
   const back=f?`<span style="display:block;margin-top:8px"><b>${esc(c.zh)}</b>${c.note?`<span class="small dim" style="display:block;margin-top:4px">${esc(c.note)}</span>`:""}<span class="en" style="display:block;margin-top:8px">${esc(c.example)}</span><span class="small dim" style="display:block">${esc(c.exampleZh)}</span></span>`:`<span class="small dim" style="display:block;margin-top:8px">點一下翻面看中文 →</span>`;
-  return `<article class="card">${srcTag(c.src)}<button type="button" class="flip" data-flip="${esc(c.id)}" aria-pressed="${f}"><span class="phrase">${esc(c.phrase)}</span>${c.phonetic?`<span class="phon">${esc(c.phonetic)}</span>`:""}${back}</button>
+  return `<article class="card">${srcTag(c.src)}<button type="button" class="flip" data-flip="${esc(c.id)}" aria-pressed="${f}"><span class="phrase">${esc(c.phrase)}</span>${c.phonetic?`<span class="phon">${esc(c.phonetic)}</span>`:""}${back}</button>${blk(c.phrase)}
    <div class="btns">${sp(c.phrase,null,"語塊")}${sp(c.example,c.audioId,"例句")}${check(c.id)}</div></article>`;}).join("")+`</div>`;}
 function paraList(items){return items.map(p=>{let ch="";const picked=paraPicked[p.id];
   if(p.challenge){ch=`<div class="mt3"><p class="small" style="font-weight:700">小挑戰：哪一句意思最接近原句？</p>`+p.challenge.options.map((o,i)=>{const c=picked!=null&&i===p.challenge.answer?" ok":(picked===i?" no":"");return `<button type="button" class="opt${c}" data-para="${esc(p.id)}" data-opt="${i}">${esc(o)}${picked!=null&&i===p.challenge.answer?" ✓":(picked===i?" ✗":"")}</button>`;}).join("")+(picked!=null?`<div class="explain">${esc(p.challenge.explain)}</div>`:"")+`</div>`;}
@@ -1322,7 +1338,7 @@ function u6V(){
   let h=head("單元 6","聽懂球賽英文轉播","先看真實比賽精華、聽轉播員的節奏，再練計分條的五句口白、更多常見口白，最後玩「聽檔次」。");
   h+=`<section class="card"><h3 class="serif">🎬 真實轉播：Chiefs vs Bengals 精華</h3><p class="en small dim">${esc(VIDEO.highlights.label)}</p>${video("highlights")}<div class="explain">聽力任務：第一遍只看畫面；第二遍專心聽，把聽到的 touchdown、interception、first down、field goal 等字記下來；第三遍對照下面的口白句型。</div><textarea class="mt2" data-input="hlNotes" placeholder="我聽到的字：touchdown, ...">${esc(S.inputs.hlNotes||"")}</textarea></section>`;
   h+=`<section class="card">${bug(SCOREBUGS[0])}<p class="small dim mt2">以下口白依照這個模擬畫面設計。</p>${hideToggles()}`
-   +COMMENTARY.filter(c=>c.user).map(c=>`<div class="example">${S.hideEn?"":`<p class="quote">${ew(c.en)}</p>`}${S.hideZh?"":`<p class="small mt1">${esc(c.zh)}</p>`}<div class="btns">${sp(c.en,null)}</div></div>`).join("")
+   +COMMENTARY.filter(c=>c.user).map(c=>`<div class="example">${S.hideEn?"":`<p class="quote">${ew(c.en)}</p>`}${blk(c.en)}${S.hideZh?"":`<p class="small mt1">${esc(c.zh)}</p>`}<div class="btns">${sp(c.en,null)}</div></div>`).join("")
    +`<div class="btns"><button type="button" class="pill main" data-speak="${esc(COMMENTARY.filter(c=>c.user).map(c=>c.en).join(" "))}" data-label="▶ 連續播放五句">▶ 連續播放五句</button></div>${recBlock("cm-all",COMMENTARY.filter(c=>c.user).map(c=>c.en).join(" "),null)}</section>`;
   h+=`<section class="card"><h3 class="serif">更多常見轉播口白</h3><p class="small dim">模擬口白，句型都是轉播常用說法。</p>`
    +COMMENTARY.filter(c=>!c.user).map(c=>`<div class="example">${S.hideEn?"":`<p class="en" style="font-size:18px;font-weight:600">${ew(c.en)}</p>`}${S.hideZh?"":`<p class="small mt1">${esc(c.zh)}</p>`}<div class="btns">${sp(c.en,null)}</div></div>`).join("")+`</section>`;
@@ -1349,13 +1365,13 @@ function u7V(){
    <div class="btns"><button type="button" class="pill${vocabMode==="list"?" on":""}" data-vmode="list">字卡</button><button type="button" class="pill${vocabMode==="test"?" on":""}" data-vmode="test">自我檢測：看英文選中文</button></div>`;
   if(vocabMode==="list"){
     VOCAB.filter(v=>f==="all"||v[0]===f).forEach(v=>{h+=`<section class="card"><h3 class="serif">${esc(v[0])} <span class="small dim">${v[1].length} 字</span></h3><div class="vgrid">`
-      +v[1].map(w=>{const id="v:"+w[0];const k=has(S.known,id);return `<div class="vw${k?" known":""}"><b>${ew(w[0])}</b><span class="z">${esc(w[1])}</span><p class="n">${esc(w[2])}</p><div class="btns" style="margin-top:6px">${sp(w[0],null,"聽")}<button type="button" class="pill${k?" on":""}" data-known="${esc(id)}">${k?"✓ 認得":"認得"}</button></div></div>`;}).join("")+`</div></section>`;});
+      +v[1].map(w=>{const id="v:"+w[0];const k=has(S.known,id);return `<div class="vw${k?" known":""}"><b>${ew(w[0])}</b>${blk(w[0])}<span class="z">${esc(w[1])}</span><p class="n">${esc(w[2])}</p><div class="btns" style="margin-top:6px">${sp(w[0],null,"聽")}<button type="button" class="pill${k?" on":""}" data-known="${esc(id)}">${k?"✓ 認得":"認得"}</button></div></div>`;}).join("")+`</div></section>`;});
   }else{
     const pool=[];VOCAB.forEach(v=>{if(f==="all"||v[0]===f)v[1].forEach(w=>pool.push(w));});
     if(!vocabQ||vocabQ.cat!==f){const w=pool[Math.floor(Math.random()*pool.length)];const all=[];VOCAB.forEach(v=>v[1].forEach(x=>all.push(x)));
       const d=seeded(all.filter(x=>x!==w),Math.floor(Math.random()*999)+1).slice(0,3);vocabQ={cat:f,w,opts:seeded([w].concat(d),Math.floor(Math.random()*999)+1),picked:null};}
     const q=vocabQ;
-    h+=`<section class="card"><p class="small dim">答對 ${vScore.r} / ${vScore.t}</p><p class="en mt2" style="font-size:30px;font-weight:800">${ew(q.w[0])}</p><div class="btns">${sp(q.w[0],null,"聽")}</div>`
+    h+=`<section class="card"><p class="small dim">答對 ${vScore.r} / ${vScore.t}</p><p class="en mt2" style="font-size:30px;font-weight:800">${ew(q.w[0])}</p>${blk(q.w[0])}<div class="btns">${sp(q.w[0],null,"聽")}</div>`
      +q.opts.map((o,i)=>`<button type="button" class="opt${q.picked!=null?(o===q.w?" ok":(q.picked===i?" no":"")):""}" data-vq="${i}">${esc(o[1])}</button>`).join("")
      +(q.picked!=null?`<div class="explain">${esc(q.w[2])}</div><div class="btns"><button type="button" class="pill gold" data-vnext="1">下一個字 →</button></div>`:"")+`</section>`;
   }
@@ -1410,13 +1426,13 @@ function u11V(){
     h+=SEGS.map(sg=>{const words=sg.text.split(" "),cuts=S.segCuts[sg.id]||[],chk=S.segChecked[sg.id];const ok=chk&&cuts.slice().sort().join()===sg.cuts.slice().sort().join();
       const seg=words.map((w,i)=>`<span class="w${chk&&sg.stress.indexOf(w)>=0?" stress":""}">${esc(w)}</span>`+(i<words.length-1?`<button type="button" class="gap${cuts.indexOf(i)>=0?" cut":""}" data-cut="${sg.id}" data-i="${i}" aria-label="在 ${esc(w)} 後切開">${cuts.indexOf(i)>=0?"｜":"·"}</button>`:"")).join("");
       const ch=[];let cur=[];words.forEach((w,i)=>{cur.push(w);if(sg.cuts.indexOf(i)>=0||i===words.length-1){ch.push(cur.join(" "));cur=[];}});
-      return `<article class="card"><div class="row between"><span>${srcTag(sg.src)} <span class="time">${esc(sg.at)}</span></span>${ok?'<span class="small good" style="font-weight:700">✓ 切對了</span>':""}</div><div class="seg">${seg}</div><p class="small dim">${esc(sg.zh)}</p>
+      return `<article class="card"><div class="row between"><span>${srcTag(sg.src)} <span class="time">${esc(sg.at)}</span></span>${ok?'<span class="small good" style="font-weight:700">✓ 切對了</span>':""}</div><div class="seg">${seg}</div>${blk(sg.text)}<p class="small dim">${esc(sg.zh)}</p>
        <div class="btns">${sp(sg.text,sg.audio||null,"聽原句")}<button type="button" class="pill main" data-segcheck="${sg.id}">對答案</button><button type="button" class="pill" data-segclear="${sg.id}">重切</button></div>
        ${chk?`<p class="feedback ${ok?"good":"bad"}">${ok?"切得跟示範一樣！":"看看示範的切法："}</p><div class="chunkrow">${ch.map(c=>`<button type="button" class="chunk" data-speak="${esc(c)}" data-label="${esc(c)}">${esc(c)}</button>`).join("")}</div><div class="explain"><b>連音與弱讀</b><br>${esc(sg.link)}</div>${recBlock(sg.id,sg.text,sg.audio||null)}`:""}</article>`;}).join("");
   }
   if(s==="shadow"){const items=GOLDEN.filter(g=>f==="all"||g.src===f);if(shadowIdx>items.length-1)shadowIdx=0;const it=items[shadowIdx];const d=has(S.shadowed,it.id);
     h+=chips+`<p class="sub mt2">聽一句、錄一句、播回來比一比。第 ${shadowIdx+1} / ${items.length} 句${d?"・已錄過 ✓":""}</p>
-     <article class="card" style="padding:20px">${srcTag(it.src)}<p class="quote mt2" style="font-size:23px">${ew(it.en)}</p><p class="mt2">${esc(it.zh)}</p><div class="btns">${sp(it.en,it.audioId,"聽原句")}<button type="button" class="pill${d?" on":""}" data-shadowed="${esc(it.id)}">${d?"✓ 跟讀完了":"我跟讀完了"}</button></div>${recBlock(it.id,it.en,it.audioId)}</article>
+     <article class="card" style="padding:20px">${srcTag(it.src)}<p class="quote mt2" style="font-size:23px">${ew(it.en)}</p>${blk(it.en)}<p class="mt2">${esc(it.zh)}</p><div class="btns">${sp(it.en,it.audioId,"聽原句")}<button type="button" class="pill${d?" on":""}" data-shadowed="${esc(it.id)}">${d?"✓ 跟讀完了":"我跟讀完了"}</button></div>${recBlock(it.id,it.en,it.audioId)}</article>
      <div class="row between mt3"><button type="button" class="pill" data-shadownav="-1" ${shadowIdx===0?"disabled":""}>← 上一句</button><button type="button" class="pill" data-shadownav="1" ${shadowIdx>=items.length-1?"disabled":""}>下一句 →</button></div>`;}
   return h+unitEnd("u11");
 }
@@ -1605,7 +1621,7 @@ function guideV(){
   h+=`<section class="card"><div class="imgwrap"><img src="${IMG.cover}" alt="大小安迪哥準備開球"></div><p class="mt2">這份學習單陪你走一條路：<b>聽得清楚 → 讀得深入 → 看得明白 → 感受得到 → 表達得出來</b>。先讀序章「大師的底牌」，再從單元 1 一路往下；每天打卡，週末寫記事本。</p></section>`;
   h+=`<section class="card"><h3 class="serif">建議使用路線</h3><ol class="route">${[["prologue","序章：大師的底牌","翻 13 張投影片、讀阿翔漫畫，知道為什麼要「花一個月聽懂一場記者會」"],["plan","打卡與計畫","先排好這週、這個月的目標"],["u1","單元 1–5","看懂規則、球場、計分條、得分方式——記者會才聽得懂"],["u6","單元 6 轉播英文","看比賽精華，聽轉播口白"],["u7","單元 7–8","100 個單字、50 個語塊，點字就能聽"],["u9","單元 9–11","跟著 Reid、Mahomes 逐段精讀、切分節奏、跟讀錄音比對"],["u12","單元 12 人生智慧","三塊基石、魔術鐵證、大師共同點"],["quiz","總測驗","檢查自己收下幾張底牌"],["notebook","記事本","寫重點摘要、心得，或塗鴉貼圖"],["mycard","我的底牌","寫下一個月計畫，複製交給老師"]].map(r=>`<li><button type="button" class="pill" data-target="${r[0]}">${r[1]}</button><span>${r[2]}</span></li>`).join("")}</ol></section>`;
   h+=`<section class="card"><h3 class="serif">工具列</h3><div class="fn-grid">${[["🇺🇸 美式／🇬🇧 英式","瀏覽器朗讀的口音。Chrome 會優先用 Google US English。"],["🤖 Kokoro AI 錄音","有錄音的句子（魔術師、語塊、換句話說等，按鈕標 ★）播放錄音；其他句子自動改用美式朗讀。"],["語速","0.6x～1.2x，朗讀和錄音都適用。"],["⟳ 重新整理","重新載入頁面。進度不會消失，但這次的錄音會清除。"],["🌓 深淺色","自動（跟系統）→ 淺色 → 深色，循環切換。"]].map(f=>`<div class="fn"><b>${f[0]}</b><p>${f[1]}</p></div>`).join("")}</div></section>`;
-  h+=`<section class="card"><h3 class="serif">各種互動怎麼用</h3><div class="fn-grid">${[["🔊 朗讀＋逐字高亮","按朗讀，正在唸的字會亮金色。瀏覽器朗讀的高亮依語速推算，Kokoro 錄音則精準跟著音檔。"],["點字發音","任何英文句子裡的字都可以點，只唸那一個字。"],["🎙 錄音回放比對","錄完可以播原句、播自己的，或「原句 → 我的」「我的 → 原句」連續播放；有錄音檔的句子還會畫出兩條聲波對照。錄多次可以挑一次標 ★ 最佳。"],["切分節奏","在字和字之間點一下切開語塊，對答案後看重音與連音。"],["標記學會、認得","金句、語塊、單字按一下就記進「學習進度」。"],["每日打卡","選今天做了什麼、學了多久，月曆會越塗越深。"],["週／月／年計畫","每個時段各自一張目標清單，可套用建議目標，勾選完成。"],["記事本","打字、手寫（可選顏色、粗細、橡皮擦）、大小安迪哥貼圖、三種紙張，可存成圖片。"]].map(f=>`<div class="fn"><b>${f[0]}</b><p>${f[1]}</p></div>`).join("")}</div></section>`;
+  h+=`<section class="card"><h3 class="serif">各種互動怎麼用</h3><div class="fn-grid">${[["🔊 朗讀＋逐字高亮","按朗讀，正在唸的字會亮金色。瀏覽器朗讀的高亮依語速推算，Kokoro 錄音則精準跟著音檔。"],["點字發音","任何英文句子裡的字都可以點，只唸那一個字。"],["🧱 SoR 注音積木","工具列勾選「SoR 注音積木」就會在單字卡、語塊卡、金句與跟讀句下方顯示積木列；取消勾選即隱藏。按「查積木」會複製該句並開啟英文口說一點通。"],["🎙 錄音回放比對","錄完可以播原句、播自己的，或「原句 → 我的」「我的 → 原句」連續播放；有錄音檔的句子還會畫出兩條聲波對照。錄多次可以挑一次標 ★ 最佳。"],["切分節奏","在字和字之間點一下切開語塊，對答案後看重音與連音。"],["標記學會、認得","金句、語塊、單字按一下就記進「學習進度」。"],["每日打卡","選今天做了什麼、學了多久，月曆會越塗越深。"],["週／月／年計畫","每個時段各自一張目標清單，可套用建議目標，勾選完成。"],["記事本","打字、手寫（可選顏色、粗細、橡皮擦）、大小安迪哥貼圖、三種紙張，可存成圖片。"]].map(f=>`<div class="fn"><b>${f[0]}</b><p>${f[1]}</p></div>`).join("")}</div></section>`;
   h+=`<section class="card"><h3 class="serif">小提醒</h3><ul class="small"><li>建議用 Chrome。錄音第一次會詢問麥克風權限，請按「允許」。</li><li class="mt1">在 Claude 頁面裡預覽時，錄音、列印、下載圖片與 YouTube 影片會被擋；下載 HTML 檔用瀏覽器開啟，或放上 GitHub Pages 就都能用。</li><li class="mt1">進度存在瀏覽器裡。清除瀏覽資料、無痕模式或換裝置，進度不會保留。</li><li class="mt1">首頁最下方「清除全部作答」可以從頭開始（記事本另外保存）。</li></ul></section>`;
   return h+unitEnd("guide");
 }
@@ -1878,7 +1894,7 @@ function renderNav(){
   document.getElementById("tabs").innerHTML=UNITS.map(u=>`<button type="button" class="tab" data-target="${u[0]}" aria-pressed="${tab===u[0]}">${esc(u[1])}${S.done[u[0]]?'<span class="ck">✓</span>':""}</button>`).join("");
   document.getElementById("jump").innerHTML=UNITS.map(u=>`<option value="${u[0]}"${tab===u[0]?" selected":""}>${esc(u[1])}・${esc(u[2])}${S.done[u[0]]?" ✓":""}</option>`).join("");
   document.getElementById("voicebar").innerHTML=[["us","🇺🇸 美式"],["uk","🇬🇧 英式"],["kokoro","🤖 Kokoro AI 錄音"]].map(v=>`<button type="button" class="vbtn" data-voice="${v[0]}" aria-pressed="${S.voice===v[0]}">${v[1]}</button>`).join("")
-   +`<button type="button" class="vbtn" data-refresh="1" title="重新整理">⟳ 重新整理</button><button type="button" class="vbtn" data-themebtn="1" title="切換深淺色">${THEMES[S.theme||"auto"]}</button><label>語速 <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="${S.rate}" aria-label="朗讀語速"><span id="rv">${Number(S.rate).toFixed(1)}x</span></label>`;
+   +`<button type="button" class="vbtn" data-refresh="1" title="重新整理">⟳ 重新整理</button><label class="vbtn sorck"><input type="checkbox" data-blktoggle ${S.showBlocks?"checked":""}> 🧱 SoR 注音積木</label><button type="button" class="vbtn" data-themebtn="1" title="切換深淺色">${THEMES[S.theme||"auto"]}</button><label>語速 <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="${S.rate}" aria-label="朗讀語速"><span id="rv">${Number(S.rate).toFixed(1)}x</span></label>`;
 }
 function render(keep){stopAll();renderNav();const y=window.scrollY;document.getElementById("app").innerHTML=VIEWS[tab]()+FOOT;if(tab==="notebook"){try{nbMount();}catch(e){console.error(e);}}drawWaves();if(keep)window.scrollTo(0,y);}
 function go(t){if(!VIEWS[t])t="home";tab=t;recState={id:null,rec:false,url:null,err:""};shadowIdx=0;render();window.scrollTo(0,0);
@@ -1897,6 +1913,7 @@ document.addEventListener("input",e=>{const t=e.target;
 });
 function addGoal(){const inp=document.querySelector("[data-goalnew]");const v=inp&&inp.value.trim();if(!v){toast("先寫一個目標");return;}const k=planKey(S.planScope||"w",planOff)[0];(S.plans[k]=S.plans[k]||[]).push({t:v,done:false});save();render(true);const n=document.querySelector("[data-goalnew]");if(n)n.focus();}
 document.addEventListener("change",e=>{const t=e.target;
+  if(t.dataset.blktoggle!=null){S.showBlocks=t.checked;save();render(true);toast(S.showBlocks?"顯示 SoR 注音積木":"隱藏 SoR 注音積木");return;}
   if(t.dataset.goal!=null){const k=planKey(S.planScope||"w",planOff)[0];const g=(S.plans[k]||[])[+t.dataset.goal];if(g){g.done=t.checked;save();render(true);}return;}
   if(t.id==="jump"){go(t.value);return;}
   if(t.dataset.plan){S.plan[t.dataset.plan]=t.checked;save();return;}
@@ -1915,6 +1932,7 @@ document.addEventListener("click",e=>{let el;
   if(el=C(e,"[data-zh]")){if(curBtn===el){stopAll();return;}stopAll();podPauseForOther();tts(el.dataset.zh,"zh-TW",el);return;}
   if(el=C(e,"[data-pod]")){const a=el.dataset.pod;if(a==="toggle"){if(POD.paused){stopAll();POD.play().catch(()=>toast("無法播放音檔"));}else POD.pause();}else if(a==="back")POD.currentTime=Math.max(0,POD.currentTime-15);else if(a==="fwd")POD.currentTime=Math.min(POD.duration||1e9,POD.currentTime+15);else if(a==="close"){POD.pause();podShown=false;document.getElementById("podbar").hidden=true;}podSync();return;}
   if(el=C(e,"[data-podrate]")){S.podRate=+el.dataset.podrate;POD.playbackRate=S.podRate;save();render(true);return;}
+  if(el=C(e,"[data-copyblk]")){const t=el.dataset.copyblk;try{navigator.clipboard.writeText(t).then(()=>toast("已複製「"+t.slice(0,30)+"」，到英文口說一點通按「打字輸入」貼上")).catch(()=>toast("請在英文口說一點通輸入："+t.slice(0,40)));}catch(err){}return;}
   if(el=C(e,"[data-refresh]")){try{save();}catch(err){}location.reload();return;}
   if(el=C(e,"[data-themebtn]")){const o=["auto","light","dark"];S.theme=o[(o.indexOf(S.theme||"auto")+1)%3];save();applyTheme();renderNav();toast("版面："+THEMES[S.theme]);return;}
   if(el=C(e,"[data-cmp]")){cmpRun(el.dataset.cmp,el.dataset.rid,el);return;}
