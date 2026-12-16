@@ -488,6 +488,7 @@ table.t th{font-family:var(--f-num);letter-spacing:.06em;text-transform:uppercas
 .famgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:8px}.fam{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;background:var(--alt);border-radius:12px;padding:8px 12px}.fam b{color:var(--gold);font-family:"Lucida Sans Unicode","Segoe UI",sans-serif}
 .stress{letter-spacing:.02em}
 .daygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}.day{position:relative;display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;border:1px dashed var(--border);background:var(--surface);color:var(--text);border-radius:14px;padding:12px;cursor:pointer;font:inherit}.day small{font-weight:800;color:var(--gold)}.day b{font-size:16px}.day span{font-size:13px;color:var(--dim)}.day.done{border:2px solid var(--ok);background:color-mix(in srgb,var(--surface) 85%,var(--ok))}.day i{position:absolute;right:10px;top:8px;font-style:normal;font-weight:800;color:var(--ok)}
+.rcline{margin:4px 0 0}.rcfb{display:inline-block;font-size:15px;padding:4px 10px;border-radius:10px}.rcfb.ok{color:var(--ok);font-weight:700}.rcfb.no{background:color-mix(in srgb,var(--surface) 85%,var(--red));}
 </style>
 </head>
 <body>
@@ -1430,9 +1431,12 @@ function prologueV(){
      <div class="slidenav"><button type="button" class="pill" data-slide="-1" ${slideIdx===0?"disabled":""}>← 上一張</button><span class="small dim">${slideIdx+1} / ${SLIDES.length}</span><button type="button" class="pill" data-slide="1" ${slideIdx===SLIDES.length-1?"disabled":""}>下一張 →</button></div>
      <div class="dots mt2">${SLIDES.map((s,i)=>`<button type="button" class="dotb" data-slideto="${i}" aria-current="${i===slideIdx}" aria-label="第 ${i+1} 張"></button>`).join("")}</div>
      <div class="explain"><b>${esc(SLIDES[slideIdx][0])}</b><br>${esc(SLIDES[slideIdx][1])}</div><div class="btns">${zhsp(SLIDES[slideIdx][0]+"。"+SLIDES[slideIdx][1])}</div></section>`;
+    const rc=!!S.recallChecked;
     h+=`<section class="card"><h3 class="serif">底牌回想：三塊基石叫什麼？</h3>`+RECALL.map(r=>{const v=S.recall[r.id]||"";const ok=v&&r.ans.some(a=>norm(v)===norm(a));
-      return `<p class="mt3">${esc(r.pre)} <input type="text" class="cloze ${v?(ok?"ok":"no"):""}" data-recall="${r.id}" value="${esc(v)}" aria-label="${esc(r.pre)}"> ${esc(r.post)} <span class="small dim">${v?(ok?"✓":"提示："+esc(r.hint)):""}</span></p>`;}).join("")
-      +`<div class="btns"><button type="button" class="pill main" data-rerender="1">對答案</button></div></section>`;
+      const fb=ok?`<span class="rcfb ok">✓ 答對了</span>`:rc?`<span class="rcfb no">${v?"再想想！":"還沒填。"}正確答案：<b>${esc(r.ans[0])}</b>${r.ans.length>1?`（也可寫 ${esc(r.ans.slice(1).join("、"))}）`:""}・${esc(r.hint)}</span>`:(v?`<span class="small dim">提示：${esc(r.hint)}</span>`:"");
+      return `<p class="mt3">${esc(r.pre)} <input type="text" class="cloze ${v||rc?(ok?"ok":"no"):""}" data-recall="${r.id}" value="${esc(v)}" aria-label="${esc(r.pre)}"> ${esc(r.post)}</p>${fb?`<p class="rcline">${fb}</p>`:""}`;}).join("")
+      +`<div class="btns"><button type="button" class="pill main" data-recallchk="1">對答案</button>${rc?`<button type="button" class="pill" data-recallreset="1">清空重來</button>`:""}</div>`
+      +(rc?`<p class="feedback ${RECALL.every(r=>{const v=S.recall[r.id]||"";return v&&r.ans.some(a=>norm(v)===norm(a));})?"ok":"bad"}">答對 ${RECALL.filter(r=>{const v=S.recall[r.id]||"";return v&&r.ans.some(a=>norm(v)===norm(a));}).length} / ${RECALL.length}。三塊基石：發音的骨牌效應、經典的鴻溝、多看 football。</p>`:"")+`</section>`;
   }else{
     const p=COMIC[comicIdx];
     h+=`<section class="card"><div class="row between"><span class="time">第 ${comicIdx+1} / ${COMIC.length} 頁</span></div>
@@ -1560,8 +1564,8 @@ function u4V(){
   if(s==="terms"){
   const opts=seeded(TERMS.map(t=>t[1]),7);
   h+=`<section class="card"><h3 class="serif">比賽術語配對</h3><p class="small dim">記者會和漫畫裡的 8 個術語，各選一個意思。</p>`
-   +TERMS.map((t,i)=>{const v=S.match[i];const c=S.matchChecked&&v?(v===t[1]?"ok":"no"):"";
-     return `<div class="mrow"><div class="row"><b class="en" style="font-size:17px">${ew(t[0])}</b>${sp(t[0],null,"聽")}</div><select data-match="${i}" class="${c}" aria-label="${esc(t[0])}"><option value="">— 選一個意思 —</option>${opts.map(o=>`<option${v===o?" selected":""}>${esc(o)}</option>`).join("")}</select></div>`;}).join("")
+   +TERMS.map((t,i)=>{const v=S.match[i];const c=S.matchChecked?(v===t[1]?"ok":"no"):"";
+     return `<div class="mrow"><div class="row"><b class="en" style="font-size:17px">${ew(t[0])}</b>${sp(t[0],null,"聽")}</div><select data-match="${i}" class="${c}" aria-label="${esc(t[0])}"><option value="">— 選一個意思 —</option>${opts.map(o=>`<option${v===o?" selected":""}>${esc(o)}</option>`).join("")}</select>${S.matchChecked&&v!==t[1]?`<p class="rcline"><span class="rcfb no">${v?"再想想！":"還沒選。"}正確答案：<b>${esc(t[1])}</b></span></p>`:""}</div>`;}).join("")
    +`<div class="btns"><button type="button" class="pill main" data-matchcheck="1">對答案</button></div>`+(S.matchChecked?`<p class="feedback">${TERMS.filter((t,i)=>S.match[i]===t[1]).length} / ${TERMS.length} 正確</p>`:"")+`</section>`;
   }
   if(s==="offense")h+=offenseV();if(s==="mind")h+=mindV();if(s==="defense")h+=defenseV();if(s==="fourth")h+=fourthV();if(s==="challenge")h+=challengeV();
@@ -2532,6 +2536,8 @@ document.addEventListener("click",e=>{let el;
   if(el=C(e,"[data-comic]")){comicIdx=Math.max(0,Math.min(COMIC.length-1,comicIdx+Number(el.dataset.comic)));render();window.scrollTo(0,0);return;}
   if(el=C(e,"[data-comicto]")){comicIdx=Number(el.dataset.comicto);render(true);return;}
   if(el=C(e,"[data-rerender]")){render(true);return;}
+  if(el=C(e,"[data-recallchk]")){S.recallChecked=true;save();render(true);return;}
+  if(el=C(e,"[data-recallreset]")){S.recall={};S.recallChecked=false;save();render(true);return;}
   if(el=C(e,"[data-pos]")){posSel=el.dataset.pos;render(true);return;}
   if(el=C(e,"[data-fd]")){const g=Number(el.dataset.fd),f=S.fd;if(f.msg==="TD"||f.msg==="TO"){fdReset();}const F=S.fd;const old=F.los;F.los=Math.max(1,Math.min(100,F.los+g));const gain=F.los-old;
     if(g===-10){F.line=Math.min(100,F.line);F.note="拉人犯規！罰退 10 碼，這一檔重打（down 不變），離黃線更遠了。";}
