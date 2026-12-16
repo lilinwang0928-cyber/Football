@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
 <title>Football English：看美式足球，學道地英文</title>
 <meta name="claude:search" content="Football English 互動學習專題：看美式足球學道地英文。十二個單元加序章，從認識美式足球、球場位置、看懂轉播計分條、攻防規則、得分方式、轉播口白，到 100 個核心單字、50 個語塊、跟著 Andy Reid 與 Patrick Mahomes 精聽賽後記者會，以及大師的底牌與人生智慧。含朗讀、跟讀錄音、測驗與學習計畫。">
 <style>
@@ -297,6 +299,80 @@ audio{width:100%;margin-top:8px}
 .jump{max-width:900px;margin:0 auto;padding:0 10px 8px;display:none}
 @media(max-width:520px){.nav-in{display:none}.jump{display:block;padding-top:8px}.jump select{background:var(--field2);color:var(--chalk);border-color:rgba(243,241,231,.3);min-height:36px;padding:4px 8px;font-size:15px}}
 @media print{nav,.btns,.noprint{display:none!important}body{background:#fff;color:#000}.card{break-inside:avoid}}
+
+/* ================= 設計優化 v2 ================= */
+:root{--bg:#f5f2ea;--surface:#fffdf8;--alt:#efece1;--text:#17231b;--dim:#5a675d;--border:#e0dccd;--field:#0f3a26;--field2:#1d6b40;--chalk:#f6f4ec;--gold:#a8780a;--gold2:#ffb81c;--red:#c8102e;--ok:#1f7a4a;--r:18px;
+ --shadow:0 1px 2px rgba(20,40,25,.06),0 8px 24px -14px rgba(20,40,25,.28);--f-num:"Oswald","Arial Narrow",sans-serif;--f-head:"Noto Serif TC","Songti TC",Georgia,serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0a140e;--surface:#122019;--alt:#18291f;--text:#ecf1e8;--dim:#a2b2a5;--border:#253a2d;--field:#0a2618;--field2:#15502f;--gold:#ffc94a;--red:#ff5a70;--ok:#4cc58a;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.6)}}
+:root[data-theme=dark]{--bg:#0a140e;--surface:#122019;--alt:#18291f;--text:#ecf1e8;--dim:#a2b2a5;--border:#253a2d;--field:#0a2618;--field2:#15502f;--gold:#ffc94a;--red:#ff5a70;--ok:#4cc58a;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 26px -14px rgba(0,0,0,.6)}
+body{font-size:16.5px;line-height:1.7;letter-spacing:.01em}
+.serif,h2,h3{font-family:var(--f-head)}
+h2{font-size:clamp(24px,4.6vw,32px);font-weight:900;letter-spacing:.02em}
+h3{font-size:19px;font-weight:700}
+main{max-width:980px;padding:20px 16px 110px}
+.nav-in,.voicebar,.jump{max-width:980px}
+nav{background:linear-gradient(180deg,#0f3a26,#0b2d1d);border-bottom:3px solid var(--gold2)}
+.tab{font-size:14px;padding:6px 13px;border:1px solid transparent;color:#d5e1d6}
+.tab:hover{border-color:rgba(255,184,28,.45)}
+.tab[aria-pressed="true"]{background:var(--gold2);color:#17231b;box-shadow:0 2px 8px rgba(255,184,28,.35)}
+.vbtn{min-height:32px}
+.card{border-radius:var(--r);padding:18px;margin-top:16px;box-shadow:var(--shadow);border-color:var(--border)}
+.hero,.board{border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
+.hero{background-color:var(--field);background-image:repeating-linear-gradient(90deg,transparent 0 58px,rgba(246,244,236,.08) 58px 60px),radial-gradient(120% 90% at 100% 0%,rgba(255,184,28,.18),transparent 60%)}
+.kick{font-family:var(--f-num);font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.sub{font-size:15.5px;line-height:1.7}
+/* 單元橫幅 */
+.uhead{display:flex;gap:16px;align-items:center;background:var(--field);color:var(--chalk);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(246,244,236,.07) 46px 48px),linear-gradient(120deg,transparent 55%,rgba(200,16,46,.28))}
+.uhead h2{color:var(--chalk);margin:2px 0}.uhead .sub{color:#cfdccf;margin-top:2px}.uhead .kick{color:var(--gold2)}
+.uhead-n{flex:none;width:72px;height:72px;border-radius:16px;background:var(--gold2);color:#17231b;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -4px 0 rgba(0,0,0,.15)}
+.unum{font-family:var(--f-num);font-size:40px;font-weight:700;line-height:1}.uicon{font-size:32px}
+.udone{display:inline-block;background:var(--ok);color:#fff;border-radius:999px;padding:0 8px;font-size:11px;letter-spacing:0;margin-left:6px;font-family:system-ui}
+@media(max-width:520px){.uhead{padding:14px;gap:12px}.uhead-n{width:52px;height:52px;border-radius:12px}.unum{font-size:28px}.uicon{font-size:24px}}
+.goals{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:13.5px}
+.goals b{font-size:12px;color:var(--dim);margin-right:2px}
+.goals span{background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px 11px}
+.goals span::before{content:"✓ ";color:var(--ok);font-weight:800}
+.subnav{gap:6px;margin-top:14px;padding:6px;background:var(--alt);border-radius:14px}
+.subnav .pill{border-color:transparent;background:transparent}
+.subnav .pill[aria-pressed="true"]{background:var(--field);color:var(--chalk);box-shadow:0 2px 6px rgba(0,0,0,.15)}
+/* 按鈕 */
+.pill{min-height:38px;padding:6px 15px;transition:background .15s,border-color .15s,transform .1s}
+.pill:hover{border-color:var(--gold)}
+.pill.gold{box-shadow:0 2px 8px rgba(255,184,28,.35)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+.opt{border-radius:12px;padding:12px 14px;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--gold)}
+.explain{border-left:4px solid var(--gold2);border-radius:10px;padding:12px 14px;line-height:1.7}
+.example{border-radius:12px;padding:14px}
+.quote{font-size:20px;line-height:1.5}
+.tagsrc,.src{font-family:var(--f-num);letter-spacing:.05em}
+.time{font-family:var(--f-num);letter-spacing:.04em}
+table.t th{font-family:var(--f-num);letter-spacing:.06em;text-transform:uppercase;font-weight:500}
+.t tbody tr:nth-child(even){background:color-mix(in srgb,var(--alt) 55%,transparent)}
+/* 首頁 */
+.cover{border-radius:var(--r);box-shadow:var(--shadow);max-width:760px;margin:6px auto 0}
+.quick button{color:var(--text)}
+.quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:12px}
+.quick button{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 4px;font-size:13px;font-weight:700;display:grid;justify-items:center;gap:2px;box-shadow:var(--shadow)}
+.quick button span{font-size:22px;line-height:1.2}
+.quick button:hover{border-color:var(--gold2)}
+.answers .n{font-family:var(--f-num)}
+.ut{border-radius:14px;padding:12px;transition:border-color .15s,transform .15s}
+.ut:hover{border-color:var(--gold2);transform:translateY(-1px)}
+.ut b{font-family:var(--f-head)}
+.path span{box-shadow:0 2px 6px rgba(255,184,28,.3)}
+.poem{text-align:center}.poem .btns{justify-content:center}
+.pod{box-shadow:var(--shadow);background-image:linear-gradient(135deg,#0f3a26,#0b2a4a 70%),radial-gradient(circle at 90% 10%,rgba(255,184,28,.25),transparent 50%)}
+.statrow b{font-family:var(--f-num);font-size:28px}
+/* 桌機寬版 */
+@media(min-width:900px){
+ .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vgrid{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+ .unitgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+}
+@media(max-width:520px){.quick{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.quick button{font-size:11.5px;padding:8px 2px}.quick button span{font-size:19px}.card{padding:15px}}
+.foot{margin-top:40px}
+
 </style>
 </head>
 <body>
@@ -887,7 +963,29 @@ let recorder=null,recChunks=[];
 const srcTag=s=>{const o=SOURCES[s]||{short:s,color:"#888"};return `<span class="src"><span class="dot" style="background:${o.color}"></span>${esc(o.short)}</span>`;};
 function check(id,label){const d=has(S.learned,id);return `<button type="button" class="pill${d?" on":""}" data-learn="${esc(id)}" aria-pressed="${d}">${d?"✓ 已學會":"標記學會"}</button>`;}
 function video(k){const v=VIDEO[k];return `<div class="vwrap${v.vert?" vert":""}"><iframe src="https://www.youtube-nocookie.com/embed/${v.id}?rel=0" title="${esc(v.label)}" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div><div class="btns"><a class="pill" href="${v.url}" target="_blank" rel="noreferrer">在 YouTube 開啟 ↗</a><span class="small dim">影片沒出現就按這裡</span></div>`;}
-function head(kick,title,subtxt){return `<p class="kick">${esc(kick)}</p><h2 class="serif">${esc(title)}</h2>${subtxt?`<p class="sub">${subtxt}</p>`:""}`;}
+const UNIT_META={
+ guide:["📖","",["看懂整份學習單的路線","學會工具列與各種互動","知道資料存在哪裡"]],
+ prologue:["♠","0",["聽 Podcast〈高手不怕掀底牌〉","讀懂三塊基石與診斷矩陣","跟著阿翔走完一個月"]],
+ u1:["🏈","1",["說出美式足球的六個基本規則","認識 Chiefs 與 Bengals","看懂本專題那一場比賽"]],
+ u2:["🏟","2",["點出 22 個位置的英文與任務","分清藍線、黃線與球場標線","認識明星球員與防守陣型"]],
+ u3:["📺","3",["3 秒讀懂轉播計分條","唸對 Down & Distance","走過最後兩分鐘大逆轉"]],
+ u4:["🚩","4",["看懂三大犯規與裁判手勢","分辨進攻陣型、RPO 與防守戰術","當一次第四檔總教練"]],
+ u5:["🔢","5",["算出每種得分方式","分清安全分與兩分轉換","看懂延長賽規則"]],
+ u6:["🎙","6",["看比賽精華、聽轉播節奏","跟讀 14 句轉播口白","聽出幾檔幾碼"]],
+ u7:["📚","7",["認得 100 個足球核心單字","點字聽發音、自我檢測"]],
+ u8:["🧩","8",["掌握 50 個道地語塊","把球場語塊用進生活"]],
+ u9:["🧢","9",["聽懂 Reid 怎麼攬責","換句話說、換個字說","原音解密：漫畫 vs 原話"]],
+ u10:["⭐","10",["聽懂 Mahomes 的賽後檢討","學會他的語塊與句型"]],
+ u11:["🎧","11",["逐段精讀 75 段記者會","切分語塊、對準重音","錄音並和原句比對"]],
+ u12:["❤","12",["三塊基石：發音、經典、Football","魔術師的精準重複","大師的共同點"]],
+ quiz:["✅","",["用 64 題檢查自己收下幾張底牌"]],
+ plan:["📅","",["每天打卡","看學習進度","排週、月、年目標"]],
+ notebook:["📝","",["寫重點摘要與心得","手寫、塗鴉、貼圖"]],
+ mycard:["🂡","",["寫下一個月計畫","寫一句英文攬責句","複製交給老師"]]
+};
+function head(kick,title,subtxt){const m=UNIT_META[tab]||["","",[]];const done=S.done[tab];
+  return `<header class="uhead"><div class="uhead-n">${m[1]?`<span class="unum">${m[1]}</span>`:`<span class="uicon">${m[0]}</span>`}</div><div class="uhead-t"><p class="kick">${esc(kick)}${done?' <span class="udone">✓ 已完成</span>':""}</p><h2 class="serif">${esc(title)}</h2>${subtxt?`<p class="sub">${subtxt}</p>`:""}</div></header>`
+   +(m[2].length?`<div class="goals"><b>你會學到</b>${m[2].map(g=>`<span>${esc(g)}</span>`).join("")}</div>`:"");}
 function subnav(u){const cur=sub[u]||SUBS[u][0][0];return `<div class="subnav" role="group" aria-label="單元分頁">${SUBS[u].map(s=>`<button type="button" class="pill" data-sub="${u}:${s[0]}" aria-pressed="${cur===s[0]}">${esc(s[1])}</button>`).join("")}</div>`;}
 const curSub=u=>sub[u]||SUBS[u][0][0];
 function unitEnd(u){const i=UNITS.findIndex(x=>x[0]===u);const n=UNITS[i+1];
@@ -940,7 +1038,7 @@ function poemCard(){return `<section class="board poem" id="poem"><p class="kick
 
 function homeV(){
   const n=UNITS.filter(u=>S.done[u[0]]).length,pct=Math.round(n/UNITS.length*100);
-  let h=`<img class="cover" src="${IMG.cover}" alt="大小安迪哥在美式足球場準備開球：Are You Ready for Some Football?"><header class="hero"><p class="kick" style="color:var(--gold2)">🏈 Football English・看美式足球，學道地英文</p>
+  let h=`<img class="cover" src="${IMG.cover}" alt="大小安迪哥在美式足球場準備開球：Are You Ready for Some Football?"><div class="quick" role="group" aria-label="快速開始">${[["guide","📖","使用說明"],["prologue","♠","序章"],["u3","📺","計分條"],["plan","📅","今日打卡"],["notebook","📝","記事本"]].map(q=>`<button type="button" data-target="${q[0]}"><span>${q[1]}</span>${q[2]}</button>`).join("")}</div><header class="hero"><p class="kick" style="color:var(--gold2)">🏈 Football English・看美式足球，學道地英文</p>
    <h2 class="serif" style="font-size:28px;color:var(--chalk);line-height:1.25">從學習英文，到用英文認識世界</h2>
    <p class="dimc mt3">「這輩子，太多人問我怎麼學英文了。」三個答案——</p>
    <ol class="answers">${[["1","練習發音","因為那會影響聽力，影響單字文法，影響語調節奏，影響語感幽默感，影響理解力跟感受力，影響學英文。","u11"],["2","多讀經典","童謠兒歌，美劇電影，莎翁英詩。因為將就跟講究，是天堂跟煉獄，是平庸跟不俗，是講授英文跟享受英文。","u12"],["3","多看 football","把記者會的每字每句都查資料，聽清楚，弄懂文化背景跟球賽規則。花一個禮拜，或一個月，或半年。","u9"]].map(a=>`<li><span class="n serif">${a[0]}</span><span><b style="font-size:18px">${a[1]}。</b><span class="dimc"> ${a[2]}</span></span></li>`).join("")}</ol>
